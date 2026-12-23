@@ -3,253 +3,256 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hritom Das | Oklahoma State University</title>
-<meta name="description" content="Hritom Das, Assistant Professor, School of Electrical and Computer Engineering, Oklahoma State University. Neuromorphic computing, emerging memory, low-power circuits, hardware security.">
+<title>Hritom Das | Assistant Professor, Oklahoma State University</title>
+<meta name="description" content="Hritom Das, Assistant Professor of Electrical and Computer Engineering at Oklahoma State University. Neuromorphic computing, emerging memory, low-power circuits, hardware privacy and security.">
 <style>
   :root {
-    --accent: #b8281c;
-    --accent-dark: #8f1d14;
-    --text: #1a1a1a;
-    --muted: #5c5c5c;
-    --rule: #e4e4e4;
-    --bg: #ffffff;
-    --bg-soft: #f7f7f7;
-    --max: 960px;
+    --accent:#b8281c; --accent-dark:#8f1d14; --text:#1a1a1a; --muted:#5c5c5c;
+    --rule:#e4e4e4; --bg:#fff; --bg-soft:#f7f7f7; --max:960px;
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--text);
-    background: var(--bg);
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { color: var(--accent-dark); text-decoration: underline; }
-  h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; }
-  h1 { font-size: 2.6rem; font-weight: 700; }
-  h2 { font-size: 1.7rem; font-weight: 700; margin-top: 0; }
-  h3 { font-size: 1.15rem; font-weight: 700; }
-  p { margin: 0 0 1em; }
-  ul { padding-left: 1.2em; margin: 0 0 1em; }
-  li { margin-bottom: 0.35em; }
-
-  /* Header */
-  header {
-    position: sticky; top: 0; z-index: 10;
-    background: var(--bg);
-    border-bottom: 1px solid var(--rule);
-  }
-  .nav-inner {
-    max-width: var(--max); margin: 0 auto; padding: 0.75rem 1.25rem;
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
-  }
-  .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; color: var(--text); }
-  .brand .mark {
-    display: inline-block; width: 34px; height: 34px; border-radius: 6px;
-    background: var(--accent); color: #fff; font-size: 0.85rem; font-weight: 800;
-    text-align: center; line-height: 34px; letter-spacing: 0.5px;
-  }
-  .brand small { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); line-height: 1.1; }
-  nav ul { list-style: none; display: flex; gap: 1.1rem; margin: 0; padding: 0; flex-wrap: wrap; }
-  nav a { color: var(--text); font-size: 0.95rem; }
-  nav a:hover { color: var(--accent); text-decoration: none; }
-
-  /* Layout */
-  main { max-width: var(--max); margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-  section { padding: 2.25rem 0; border-bottom: 1px solid var(--rule); }
-  section:last-of-type { border-bottom: 0; }
-
-  /* Hero */
-  .hero { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; padding-top: 0; }
-  .hero img {
-    width: 220px; height: 220px; object-fit: cover; border-radius: 8px;
-    background: var(--bg-soft);
-  }
-  .hero .title { font-size: 1.5rem; font-weight: 500; color: var(--muted); margin-bottom: 0.4rem; }
-  .hero .meta { color: var(--muted); font-size: 0.95rem; }
-
-  /* Social row */
-  .social { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; margin-top: 0.75rem; }
-  .social a { font-weight: 600; }
-
-  /* Recent work grouping */
-  .theme { margin-bottom: 1rem; }
-  .theme strong { display: block; margin-bottom: 0.2rem; }
-  .theme .links a { margin-right: 0.9rem; }
-
-  /* Cards */
-  .card {
-    background: var(--bg-soft); border: 1px solid var(--rule); border-radius: 8px;
-    padding: 1.1rem 1.3rem; margin-bottom: 1rem;
-  }
-  .card h3 { margin-bottom: 0.3rem; }
-  .card .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.4rem; }
-
-  /* Research grid */
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
-  .grid .item img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 6px; background: var(--bg-soft); }
-  .grid .item h3 { margin-top: 0.6rem; }
-
-  /* Dated lists (awards, news) */
-  .dated { list-style: none; padding: 0; }
-  .dated li { display: grid; grid-template-columns: 110px 1fr; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px dashed var(--rule); }
-  .dated time { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
-  .sort { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.75rem; }
-  .sort button {
-    background: none; border: 1px solid var(--rule); border-radius: 4px; padding: 0.2rem 0.6rem;
-    font-size: 0.85rem; cursor: pointer; color: var(--text);
-  }
-  .sort button.active { border-color: var(--accent); color: var(--accent); }
-  .more {
-    display: inline-block; margin-top: 0.75rem; padding: 0.5rem 1.1rem;
-    border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); font-weight: 600; background: none; cursor: pointer;
-  }
-  .more:hover { background: var(--accent); color: #fff; }
-
-  /* Footer */
-  footer { background: var(--bg-soft); border-top: 1px solid var(--rule); }
-  .foot-inner {
-    max-width: var(--max); margin: 0 auto; padding: 2rem 1.25rem;
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.9rem; color: var(--muted);
-  }
-  .foot-inner ul { list-style: none; display: flex; gap: 1.2rem; margin: 0; padding: 0; flex-wrap: wrap; }
-
-  @media (max-width: 640px) {
-    h1 { font-size: 2rem; }
-    .hero img { width: 160px; height: 160px; }
-    .dated li { grid-template-columns: 1fr; gap: 0.1rem; }
-  }
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;color:var(--text);background:var(--bg)}
+  a{color:var(--accent);text-decoration:none} a:hover{color:var(--accent-dark);text-decoration:underline}
+  h1,h2,h3{line-height:1.2;margin:0 0 .5em} h1{font-size:2.6rem;font-weight:700}
+  h2{font-size:1.7rem;font-weight:700} h3{font-size:1.15rem;font-weight:700}
+  p{margin:0 0 1em} ul{padding-left:1.2em;margin:0 0 1em} li{margin-bottom:.35em}
+  header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
+  .nav-inner{max-width:var(--max);margin:0 auto;padding:.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;color:var(--text)}
+  .brand .mark{display:inline-block;width:34px;height:34px;border-radius:6px;background:var(--accent);color:#fff;font-size:.85rem;font-weight:800;text-align:center;line-height:34px;letter-spacing:.5px}
+  .brand small{display:block;font-weight:400;font-size:.8rem;color:var(--muted);line-height:1.1}
+  nav ul{list-style:none;display:flex;gap:1.1rem;margin:0;padding:0;flex-wrap:wrap}
+  nav a{color:var(--text);font-size:.95rem} nav a:hover{color:var(--accent);text-decoration:none}
+  main{max-width:var(--max);margin:0 auto;padding:2.5rem 1.25rem 4rem}
+  section{padding:2.25rem 0;border-bottom:1px solid var(--rule)} section:last-of-type{border-bottom:0}
+  .hero{display:flex;gap:2rem;align-items:center;flex-wrap:wrap;padding-top:0}
+  .hero img{width:220px;height:220px;object-fit:cover;border-radius:8px;background:var(--bg-soft)}
+  .hero .title{font-size:1.5rem;font-weight:500;color:var(--muted);margin-bottom:.4rem}
+  .hero .meta{color:var(--muted);font-size:.95rem}
+  .social{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:.75rem} .social a{font-weight:600}
+  .theme{margin-bottom:1rem} .theme strong{display:block;margin-bottom:.2rem} .theme .links a{margin-right:.9rem}
+  .card{background:var(--bg-soft);border:1px solid var(--rule);border-radius:8px;padding:1.1rem 1.3rem;margin-bottom:1rem}
+  .card h3{margin-bottom:.3rem} .card .sub{color:var(--muted);font-size:.95rem;margin-bottom:.4rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+  .grid .item{background:var(--bg-soft);border:1px solid var(--rule);border-radius:8px;padding:1.1rem 1.3rem}
+  .grid .item h3{margin-top:0}
+  .stats{display:flex;gap:2rem;flex-wrap:wrap;margin:.5rem 0 1.25rem}
+  .stats div{font-size:.95rem;color:var(--muted)} .stats b{display:block;font-size:1.6rem;color:var(--text)}
+  .dated{list-style:none;padding:0}
+  .dated li{display:grid;grid-template-columns:110px 1fr;gap:1rem;padding:.45rem 0;border-bottom:1px dashed var(--rule)}
+  .dated li[hidden]{display:none}
+  .dated time{color:var(--muted);font-size:.9rem;white-space:nowrap}
+  .sort{font-size:.85rem;color:var(--muted);margin-bottom:.75rem}
+  .sort button,.filter button{background:none;border:1px solid var(--rule);border-radius:4px;padding:.2rem .6rem;font-size:.85rem;cursor:pointer;color:var(--text);margin-right:.3rem}
+  .sort button.active,.filter button.active{border-color:var(--accent);color:var(--accent)}
+  .filter{font-size:.85rem;color:var(--muted);margin-bottom:.75rem}
+  .pub-year{margin-top:1.4rem;color:var(--accent);font-size:1.05rem;border-bottom:1px solid var(--rule);padding-bottom:.2rem}
+  ol.pubs{padding-left:1.4em} ol.pubs li{margin-bottom:.8em} ol.pubs li[hidden]{display:none}
+  .authors{font-size:.93rem} .venue{font-size:.9rem;color:var(--muted)}
+  .tag{font-size:.72rem;color:var(--muted);border:1px solid var(--rule);border-radius:3px;padding:0 .35em;vertical-align:middle}
+  .more{display:inline-block;margin-top:.75rem;padding:.5rem 1.1rem;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-weight:600;background:none;cursor:pointer}
+  .more:hover{background:var(--accent);color:#fff}
+  footer{background:var(--bg-soft);border-top:1px solid var(--rule)}
+  .foot-inner{max-width:var(--max);margin:0 auto;padding:2rem 1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.9rem;color:var(--muted)}
+  .foot-inner ul{list-style:none;display:flex;gap:1.2rem;margin:0;padding:0;flex-wrap:wrap}
+  @media (max-width:640px){h1{font-size:2rem} .hero img{width:160px;height:160px} .dated li{grid-template-columns:1fr;gap:.1rem}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="nav-inner">
-    <a class="brand" href="#top">
-      <span class="mark">DAS</span>
-      <span>Hritom Das<small>Oklahoma State University</small></span>
-    </a>
-    <nav>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#recent">Recent Work</a></li>
-        <li><a href="#interests">Research Interests</a></li>
-        <li><a href="#teaching">Teaching</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#awards">Awards</a></li>
-        <li><a href="#news">News</a></li>
-        <li><a href="https://sites.google.com/view/daslab-osu">DAS Lab</a></li>
-      </ul>
-    </nav>
+    <a class="brand" href="#top"><span class="mark">DAS</span><span>Hritom Das<small>Oklahoma State University</small></span></a>
+    <nav><ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#recent">Recent Work</a></li>
+      <li><a href="#interests">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
   </div>
 </header>
 
 <main id="top">
 
-  <!-- Hero -->
   <section class="hero">
     <img src="images/hritom-das.jpg" alt="Portrait of Hritom Das">
     <div>
       <h1>Hritom Das</h1>
       <div class="title">Assistant Professor, School of Electrical and Computer Engineering</div>
-      <div class="meta">Oklahoma State University, Stillwater, OK<br>
-        ES 265 · <a href="mailto:hritom.das@okstate.edu">hritom.das@okstate.edu</a> · 405-744-5252</div>
+      <div class="meta">Oklahoma State University, Stillwater, OK<br>Director, Dynamically Adaptive Systems (DAS) Lab</div>
       <div class="social">
         <a href="https://scholar.google.com/citations?user=EP6x7-8AAAAJ">Google Scholar</a>
-        <a href="https://sites.google.com/view/daslab-osu">DAS Lab</a>
+        <a href="https://github.com/HDASLab">GitHub</a>
+        <a href="mailto:hritom.das@okstate.edu">Email</a>
         <a href="#">LinkedIn</a>
-        <a href="#">GitHub</a>
-        <a href="#">CV (PDF)</a>
+        <a href="#">CV</a>
       </div>
     </div>
   </section>
 
-  <!-- About -->
   <section id="about">
     <h2>About</h2>
-    <p>[Short bio: current position, when you joined OSU, the DAS Lab, and the one-sentence version of what the group does.]</p>
-    <p>[Prior positions: postdoc at University of Tennessee, Knoxville (TENNLab); postdoc and adjunct faculty at University of South Alabama; Ph.D. North Dakota State University, 2020; M.Sc. Kyungpook National University, 2015; B.Sc. American International University-Bangladesh, 2012.]</p>
-    <p>IEEE Senior Member. Associate Editor, IEEE Open Journal of Circuits and Systems.</p>
+    <p>Hritom Das is an Assistant Professor in the School of Electrical and Computer Engineering at Oklahoma State University, where he joined in Fall 2024 and leads the Dynamically Adaptive Systems (DAS) Lab. His group designs computing hardware that adapts at run time: neuromorphic processors with on-chip plasticity, memory that trades accuracy for energy on purpose, and circuits that build privacy into the storage path itself. The work spans emerging memory technologies (RRAM, PCM, memristor crossbar arrays), low-power SRAM and eDRAM, and full-custom chip design in Cadence Virtuoso.</p>
+    <p>Before OSU he was a postdoctoral research associate in the Department of Electrical Engineering and Computer Science at the University of Tennessee, Knoxville, affiliated with TENNLab, where he worked with Garrett Rose, Catherine Schuman, and James Plank on memristive neuromorphic processors. Earlier he was a postdoc and adjunct faculty member with Na Gong at the University of South Alabama. He received the Ph.D. in electrical and computer engineering from North Dakota State University in 2020, the M.Sc. in electronic engineering from Kyungpook National University in 2015, where he taped out gain-cell eDRAM test chips in 130 nm and 110 nm logic CMOS, and the B.Sc. in electrical and electronic engineering from American International University-Bangladesh in 2012.</p>
+    <p>He is an IEEE Senior Member and an Associate Editor of the IEEE Open Journal of Circuits and Systems.</p>
   </section>
 
-  <!-- Recent work, grouped by theme -->
   <section id="recent">
     <h2>Recent Work</h2>
-    <div class="theme">
-      <strong>On-chip learning and plasticity</strong>
-      <div class="links"><a href="#">[Project]</a> <a href="#">[Project]</a> <a href="#">[Project]</a></div>
-    </div>
-    <div class="theme">
-      <strong>Emerging memory for AI (SRAM, eDRAM, RRAM, crossbar arrays)</strong>
-      <div class="links"><a href="#">[Project]</a> <a href="#">[Project]</a></div>
-    </div>
-    <div class="theme">
-      <strong>Hardware-level privacy and security</strong>
-      <div class="links"><a href="#">[Project]</a> <a href="#">[Project]</a></div>
-    </div>
-    <div class="theme">
-      <strong>Design automation and agentic toolchains</strong>
-      <div class="links"><a href="#">[Project]</a> <a href="#">[Project]</a></div>
-    </div>
+    <div class="theme"><strong>Memory for energy-efficient neural network training</strong>
+      <div class="links"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:ZHo1McVdvXMC">Scaled SRAM for NN training (TCAS-AI 2026)</a></div></div>
+    <div class="theme"><strong>Neuromorphic processors with on-chip plasticity</strong>
+      <div class="links"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:M05iB0D1s5AC">Homeostatic CMOS neuron (GLSVLSI 2026)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:35N4QoGY0k4C">FEAGI framework (DCAS 2026)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:HoB7MX3m0LUC">HfO2 synapse noise resilience (ICONS 2026)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:maZDTaKrznsC">Stochastic memristive synapses (npj Unconv. Comput. 2025)</a></div></div>
+    <div class="theme"><strong>Memory architectures for 360-degree video at the edge</strong>
+      <div class="links"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:SeFeTyx0c_EC">Pre-encoder / post-decoder memory (MWSCAS 2026)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:g5m5HwL7SMYC">Adaptive post-decoder memory (GLSVLSI 2026)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:lSLTfruPkqcC">ROI-based 360° processing (DCAS 2026)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:3s1wT3WcHBgC">SPORT (arXiv 2026)</a></div></div>
+    <div class="theme"><strong>Privacy by design in memory</strong>
+      <div class="links"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:M3NEmzRMIkIC">Failure-tunable memory for differential privacy (TCAS-II 2025)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:O3NaXMp0MMsC">Privacy by design via novel memory (COINS 2025)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:R3hNpaxXUhUC">Differential privacy by low-power SRAM (TDSC 2024)</a></div></div>
+    <div class="theme"><strong>In-memory and in-sensor computing with memristors</strong>
+      <div class="links"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:vV6vV6tmYwMC">Refractory period optimization for in-memory SNN (DCAS 2026)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:NaGl4SEjCO4C">On-chip row pruning (MWSCAS 2025)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:JV2RwH3_ST0C">In-memory template matching (ISQED 2025)</a></div></div>
+    <div class="theme"><strong>Edge sensing applications</strong>
+      <div class="links"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:ldfaerwXgEUC">Canopy temperature sensing for irrigation (DCAS 2026)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:GnPB-g6toBAC">Vibe2Spike batteryless tags (ICONS 2025)</a></div></div>
   </section>
 
-  <!-- Research interests -->
   <section id="interests">
     <h2>Research Interests</h2>
-    <ul>
-      <li><strong>Neuromorphic computing</strong>: [one line, then project links]</li>
-      <li><strong>Emerging memory technologies</strong>: RRAM, PCM, memristor crossbar arrays. [project links]</li>
-      <li><strong>Hardware-level privacy and security</strong>: [one line, then project links]</li>
-      <li><strong>Low-power circuits and chip design</strong>: Cadence Virtuoso based design and tapeout. [project links]</li>
-    </ul>
+    <div class="grid">
+      <div class="item"><h3>Neuromorphic computing</h3><p>Spiking neuroprocessors with STDP, homeostatic plasticity, and metaplasticity kept in silicon; hardware-application co-design; memristive reconfigurable neuromorphic arrays.</p></div>
+      <div class="item"><h3>Emerging memory technologies</h3><p>HfO2 memristive synapses, RRAM and PCM, crossbar dot-product engines, reliability-aware device models, and gain-cell eDRAM in logic CMOS.</p></div>
+      <div class="item"><h3>Low-power and approximate memory</h3><p>Voltage-scaled SRAM and eDRAM for video and deep learning, quality-energy co-optimization, ECC adaptation, and ROI-aware storage for 360-degree video.</p></div>
+      <div class="item"><h3>Hardware privacy and security</h3><p>Differential privacy injected in the memory path, computing-free local DP for IoT, and run-time adaptive plasticity as a hardware defense.</p></div>
+      <div class="item"><h3>Chip design and design automation</h3><p>Full-custom design and tapeout in Cadence Virtuoso, HLS-to-silicon flows for spiking encoders, and agentic toolchains for natural-language-to-silicon neuromorphic design.</p></div>
+      <div class="item"><h3>Edge intelligence</h3><p>TinyML on microcontrollers, event-camera sensing, batteryless tags, and low-cost AI-corrected sensors for agriculture.</p></div>
+    </div>
   </section>
 
-  <!-- Teaching -->
+  <section id="publications">
+    <h2>Publications</h2>
+    <div class="stats">
+      <div><b>58</b>total</div><div><b>16</b>journal articles</div><div><b>38</b>conference papers</div>
+    </div>
+    <p>Full list with citation counts on <a href="https://scholar.google.com/citations?user=EP6x7-8AAAAJ">Google Scholar</a>. Student and postdoc co-authors from the DAS Lab appear throughout.</p>
+    <div class="filter">Show:
+      <button class="active" data-kind="all">All</button>
+      <button data-kind="J">Journal</button>
+      <button data-kind="C">Conference</button>
+      <button data-kind="B">Book chapters</button>
+    </div>
+    <div id="publist">
+<h3 class="pub-year">2026</h3>
+<ol class="pubs">
+<li data-kind="J"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:ZHo1McVdvXMC">Scaled SRAM for Energy-Efficient Neural Network Training: A Circuit-Algorithm Co-Design Analysis</a><br><span class="authors">M. H. Kabir, <b>H. Das</b>, D. Hudson, A. Deep</span><br><span class="venue">IEEE Transactions on Circuits and Systems for Artificial Intelligence</span> <span class="tag">Journal</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:SeFeTyx0c_EC">Power-Efficient Pre-Encoder and Post-Decoder Memory Architecture for 360° Video at Edge</a><br><span class="authors">M. H. Kabir, R. Mulino, A. Haidous, M. S. Hossain, N. Gong, <b>H. Das</b></span><br><span class="venue">IEEE 69th International Midwest Symposium on Circuits and Systems (MWSCAS)</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:HoB7MX3m0LUC">Neuroprocessor Noise Resilience Using HfO2-Based Synapses</a><br><span class="authors">C. Rizzo, J. Solanki, S. S. Mondal, N. Cady, C. Schuman, J. Plank, G. Rose, et al.</span><br><span class="venue">International Conference on Neuromorphic Systems (ICONS), pp. 185-192</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:g5m5HwL7SMYC">Adaptive Post-Decoder Memory for Low-Power 360° Video</a><br><span class="authors">M. H. Kabir, R. Mulino, A. Haidous, S. S. Mondal, D. Hudson, M. S. Hossain, et al.</span><br><span class="venue">Great Lakes Symposium on VLSI (GLSVLSI), pp. 374-379</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:M05iB0D1s5AC">A Homeostatic Plasticity-Enabled CMOS Neuron for Energy-Efficient Neuromorphic Application</a><br><span class="authors">S. S. Mondal, M. Nadji-Tehrani, M. H. Kabir, N. N. Chakraborty, <b>H. Das</b></span><br><span class="venue">Great Lakes Symposium on VLSI (GLSVLSI), pp. 790-795</span> <span class="tag">Conference</span></li>
+<li data-kind="P"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:3s1wT3WcHBgC">SPORT: Spherical-PSNR-Optimized tRuncaTion for Power-Efficient 360-Degree Video Systems</a><br><span class="authors">M. S. Hossain, H. R. Hemel, K. Mooney, Y. Xu, W. Oswald, M. Renteria-Pinon, et al.</span><br><span class="venue">arXiv preprint arXiv:2606.24916</span> <span class="tag">Preprint</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:ldfaerwXgEUC">Canopy Temperature Sensor Data Optimization for Irrigation Scheduling</a><br><span class="authors">S. Meadi, A. Yeshwanth, K. Janardhan, S. Datta, <b>H. Das</b></span><br><span class="venue">IEEE 19th Dallas Circuits and Systems Conference (DCAS), pp. 1-5</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:35N4QoGY0k4C">FEAGI: A Deterministic and Composable Neuromorphic Framework</a><br><span class="authors">S. S. Mondal, M. Nadji-Tehrani, <b>H. Das</b></span><br><span class="venue">IEEE 19th Dallas Circuits and Systems Conference (DCAS), pp. 1-4</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:vV6vV6tmYwMC">Low-Complexity Rule-Based Greedy Optimization of Refractory Periods for In-Memory SNN</a><br><span class="authors">S. N. B. Tushar, S. H. Alam, N. N. Chakraborty, C. D. Schuman, <b>H. Das</b>, G. S. Rose</span><br><span class="venue">IEEE 19th Dallas Circuits and Systems Conference (DCAS), pp. 1-6</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:lSLTfruPkqcC">Memory-Aware ROI-Based Power-Efficient 360-Degree Video Processing</a><br><span class="authors">M. H. Kabir, R. Mulino, J. Weinheimer, M. S. Hossain, K. Mooney, N. Gong, et al.</span><br><span class="venue">IEEE 19th Dallas Circuits and Systems Conference (DCAS), pp. 1-6</span> <span class="tag">Conference</span></li>
+<li data-kind="B"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:ns9cj8rnVeAC">Current-Controlled Memristive Synapse for Optimized and Energy-Efficient Neuroprocessor</a><br><span class="authors"><b>H. Das</b>, M. Liehr, N. Cady, G. Rose</span><br><span class="venue">Energy-Efficient Devices and Circuits for Neuromorphic Computing, pp. 193-224</span> <span class="tag">Book chapter</span></li>
+</ol>
+<h3 class="pub-year">2025</h3>
+<ol class="pubs">
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:NaGl4SEjCO4C">On-Chip Row Pruning for One-Hot Encoded SNNs in Memristive Dot Product Engines</a><br><span class="authors">S. N. B. Tushar, G. Buchanan, T. Sabrin, <b>H. Das</b>, G. S. Rose</span><br><span class="venue">IEEE 68th International Midwest Symposium on Circuits and Systems (MWSCAS)</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:RGFaLdJalmkC">Dynamic Programming Resolution of Memristive Synapse</a><br><span class="authors">G. Buchanan, S. N. B. Tushar, <b>H. Das</b>, G. S. Rose</span><br><span class="venue">IEEE 68th International Midwest Symposium on Circuits and Systems (MWSCAS)</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:O3NaXMp0MMsC">Privacy by Design via Novel Memory Technologies</a><br><span class="authors"><b>H. Das</b>, M. Renteria-Pinon, N. Gong, J. Liu</span><br><span class="venue">IEEE International Conference on Omni-layer Intelligent Systems (COINS)</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:GnPB-g6toBAC">Vibe2Spike: Batteryless Wireless Tags for Vibration Sensing with Event Cameras and Spiking Networks</a><br><span class="authors">D. Scott, W. LaForest, <b>H. Das</b>, I. Polykretis, C. D. Schuman, C. Rizzo, J. Plank, et al.</span><br><span class="venue">International Conference on Neuromorphic Systems (ICONS), pp. 208-216</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:YFjsv_pBGBYC">An Exploration of a Heterogeneous Neural Configuration of SNNs</a><br><span class="authors">G. Evans, K. P. Patel, C. D. Schuman, G. S. Rose, S. Banerjee, <b>H. Das</b></span><br><span class="venue">Great Lakes Symposium on VLSI (GLSVLSI), pp. 233-237</span> <span class="tag">Conference</span></li>
+<li data-kind="J"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:M3NEmzRMIkIC">Low-Cost Low-Power Failure-Tunable Memory for Differential Privacy</a><br><span class="authors">K. Mooney, M. Renteria-Pinon, S. Haq, <b>H. Das</b>, J. Liu, N. Gong</span><br><span class="venue">IEEE Transactions on Circuits and Systems II: Express Briefs, vol. 72, no. 7, pp. 923-927</span> <span class="tag">Journal</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:JV2RwH3_ST0C">In-Memory Template Matching with Approximated PCC Computation Leveraging Memristive System</a><br><span class="authors">S. N. B. Tushar, S. H. Alam, G. Buchanan, R. Febbo, <b>H. Das</b>, G. S. Rose</span><br><span class="venue">26th International Symposium on Quality Electronic Design (ISQED), pp. 1-8</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:NMxIlDl6LWMC">A Massive MIMO System for Power-Constrained Devices Without Error-Correcting Memory</a><br><span class="authors">S. Shahabuddin, M. S. Sakib, <b>H. Das</b>, M. A. Albreem</span><br><span class="venue">IEEE 18th Dallas Circuits and Systems Conference (DCAS), pp. 1-5</span> <span class="tag">Conference</span></li>
+<li data-kind="J"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:maZDTaKrznsC">Leveraging Stochasticity in Memristive Synapses for Efficient and Reliable Neuromorphic Systems</a><br><span class="authors"><b>H. Das</b>, K. P. Patel, R. D. Febbo, C. D. Schuman, G. S. Rose</span><br><span class="venue">npj Unconventional Computing, vol. 2, no. 1, p. 3</span> <span class="tag">Journal</span></li>
+<li data-kind="B"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:isC4tDSrTZIC">AI-Enabled Efficient Memory Design for Data-Intensive Applications</a><br><span class="authors">N. Gong, J. Wang, W. Jin, <b>H. Das</b>, A. Haidous</span><br><span class="venue">AI-Enabled Electronic Circuit and System Design: From Ideation to Utilization</span> <span class="tag">Book chapter</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:hMod-77fHWUC">Low-Power Differential Privacy Memory for Edge Devices</a><br><span class="authors">K. Mooney, M. Renteria-Pinon, S. Haq, <b>H. Das</b>, J. Liu, N. Gong</span><br> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:blknAaTinKkC">Low-Cost Memory Design for Data Privacy</a><br><span class="authors">S. Haq, K. Mooney, M. Renteria-Pinon, <b>H. Das</b>, J. Liu, N. Gong</span><br> <span class="tag">Conference</span></li>
+</ol>
+<h3 class="pub-year">2024</h3>
+<ol class="pubs">
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:TFP_iSt0sucC">A Memristive Reconfigurable Neuromorphic Array for Neuro-Inspired Dynamic Architectures</a><br><span class="authors"><b>H. Das</b>, N. N. Chakraborty, M. Rathore, S. H. Alam, C. D. Schuman, G. S. Rose</span><br><span class="venue">IEEE Computer Society Annual Symposium on VLSI (ISVLSI), pp. 415-420</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:bEWYMUwI8FkC">Low-Power and Computing-Free Privacy Design for IoT Systems</a><br><span class="authors">H. Sun, K. Mooney, M. Renteria-Pinon, T. Ji, <b>H. Das</b>, N. Gong, J. Liu</span><br><span class="venue">IEEE Computer Society Annual Symposium on VLSI (ISVLSI), pp. 439-444</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:iH-uZ7U-co4C">Evaluation of Neuron Parameters on the Performance of Spiking Neural Networks and Neuromorphic Hardware</a><br><span class="authors">C. Schuman, <b>H. Das</b>, G. S. Rose, J. S. Plank</span><br><span class="venue">IEEE Computer Society Annual Symposium on VLSI (ISVLSI), pp. 337-342</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:r0BpntZqJG4C">In-Sensor Motion Recognition with Memristive System and Light Sensing Surfaces</a><br><span class="authors"><b>H. Das</b>, I. Fahad, S. N. B. Tushar, S. H. Alam, G. Buchanan, D. Scott, G. S. Rose, et al.</span><br><span class="venue">IEEE Computer Society Annual Symposium on VLSI (ISVLSI), pp. 192-197</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:j3f4tGmQtD8C">Hardware-Application Co-Design to Evaluate the Performance of an STDP-Based Reservoir Computer</a><br><span class="authors"><b>H. Das</b>, K. P. Patel, S. O. Ameli, N. N. Chakraborty, C. D. Schuman, G. S. Rose</span><br><span class="venue">IEEE Computer Society Annual Symposium on VLSI (ISVLSI), pp. 666-670</span> <span class="tag">Conference</span></li>
+<li data-kind="J"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:_Qo2XoVZTnwC">Hardware Software Co-Design for Leveraging STDP in a Memristive Neuroprocessor</a><br><span class="authors">N. N. Chakraborty, S. O. Ameli, <b>H. Das</b>, C. D. Schuman, G. S. Rose</span><br><span class="venue">Neuromorphic Computing and Engineering, vol. 4, no. 2, 024010</span> <span class="tag">Journal</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:4JMBOYKVnBMC">HfO2-Based Synaptic Spiking Neural Network Evaluation to Optimize Design and Testing Cost</a><br><span class="authors">S. N. B. Tushar, <b>H. Das</b>, G. S. Rose</span><br><span class="venue">IEEE International Symposium on Circuits and Systems (ISCAS), pp. 1-5</span> <span class="tag">Conference</span></li>
+<li data-kind="J"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:mVmsd5A6BfQC">Enhanced Read Resolution in Reconfigurable Memristive Synapses for Spiking Neural Networks</a><br><span class="authors"><b>H. Das</b>, C. Schuman, N. N. Chakraborty, G. S. Rose</span><br><span class="venue">Scientific Reports, vol. 14, no. 1, 8897</span> <span class="tag">Journal</span></li>
+<li data-kind="J"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:R3hNpaxXUhUC">Two Birds with One Stone: Differential Privacy by Low-Power SRAM Memory</a><br><span class="authors">J. Liu, N. Gong, <b>H. Das</b></span><br><span class="venue">IEEE Transactions on Dependable and Secure Computing, vol. 21, no. 6, pp. 5706-5719</span> <span class="tag">Journal</span></li>
+</ol>
+<h3 class="pub-year">2023</h3>
+<ol class="pubs">
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:e5wmG9Sq2KIC">Evaluating Neuron Models Through Application-Hardware Co-Design</a><br><span class="authors">C. D. Schuman, <b>H. Das</b>, J. S. Plank, A. Aziz, G. S. Rose</span><br><span class="venue">57th Asilomar Conference on Signals, Systems, and Computers, pp. 537-542</span> <span class="tag">Conference</span></li>
+<li data-kind="J"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:qUcmZB5y_30C">Optimizations for a Current-Controlled Memristor-Based Neuromorphic Synapse Design</a><br><span class="authors"><b>H. Das</b>, R. D. Febbo, C. P. Rizzo, N. N. Chakraborty, J. S. Plank, G. S. Rose</span><br><span class="venue">IEEE Journal on Emerging and Selected Topics in Circuits and Systems, vol. 13, no. 4</span> <span class="tag">Journal</span></li>
+<li data-kind="J"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:Wp0gIr-vW9MC">An Efficient and Accurate Memristive Memory for Array-Based Spiking Neural Networks</a><br><span class="authors"><b>H. Das</b>, R. D. Febbo, S. N. B. Tushar, N. N. Chakraborty, M. Liehr, N. C. Cady, et al.</span><br><span class="venue">IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 70, no. 12, pp. 4804-4815</span> <span class="tag">Journal</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:TQgYirikUcIC">Homeostatic Plasticity in a Leaky Integrate and Fire Neuron Using Tunable Leak</a><br><span class="authors">N. N. Chakraborty, <b>H. Das</b>, G. S. Rose</span><br><span class="venue">IEEE 66th International Midwest Symposium on Circuits and Systems (MWSCAS)</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:HDshCWvjkbEC">Spike-Timing-Dependent Plasticity for a Hafnium-Oxide Memristive Synapse</a><br><span class="authors">N. N. Chakraborty, <b>H. Das</b>, G. S. Rose</span><br><span class="venue">IEEE 66th International Midwest Symposium on Circuits and Systems (MWSCAS)</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:mB3voiENLucC">Spike-Driven Synaptic Plasticity for a Memristive Neuromorphic Core</a><br><span class="authors">N. N. Chakraborty, <b>H. Das</b>, G. S. Rose</span><br><span class="venue">IEEE 66th International Midwest Symposium on Circuits and Systems (MWSCAS)</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:-f6ydRqryjwC">Energy Efficient and High-Performance Synaptic Operating Point Evaluation for SNN Applications</a><br><span class="authors">N. N. Chakraborty, S. N. B. Tushar, <b>H. Das</b>, G. S. Rose</span><br><span class="venue">IEEE 66th International Midwest Symposium on Circuits and Systems (MWSCAS)</span> <span class="tag">Conference</span></li>
+<li data-kind="J"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:4DMP91E08xMC">Approximate Memory for Low-Power Video Applications</a><br><span class="authors"><b>H. Das</b>, A. A. Haidous, S. C. Smith, N. Gong</span><br><span class="venue">IEEE Access, vol. 11, pp. 57735-57744</span> <span class="tag">Journal</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:aqlVkmm33-oC">A Mixed-Signal Short-Term Plasticity Implementation for a Current-Controlled Memristive Synapse</a><br><span class="authors">N. N. Chakraborty, <b>H. Das</b>, G. S. Rose</span><br><span class="venue">Great Lakes Symposium on VLSI (GLSVLSI), pp. 179-182</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:qxL8FJ1GzNcC">Reliability Analysis of Memristive Reservoir Computing Architecture</a><br><span class="authors">M. Rathore, R. Febbo, A. Foshie, S. N. B. Tushar, <b>H. Das</b>, G. S. Rose</span><br><span class="venue">Great Lakes Symposium on VLSI (GLSVLSI), pp. 131-136</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:M3ejUd6NZC8C">RFAM: Reset-Failure-Aware-Model for HfO2-Based Memristor to Enhance the Reliability of Neuromorphic Design</a><br><span class="authors"><b>H. Das</b>, M. Rathore, R. Febbo, M. Liehr, N. C. Cady, G. S. Rose</span><br><span class="venue">Great Lakes Symposium on VLSI (GLSVLSI), pp. 281-286</span> <span class="tag">Conference</span></li>
+</ol>
+<h3 class="pub-year">2022</h3>
+<ol class="pubs">
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:KlAtU1dfN6UC">STDP Based Online Learning for a Current-Controlled Memristive Synapse</a><br><span class="authors">R. Weiss, <b>H. Das</b>, N. N. Chakraborty, G. S. Rose</span><br><span class="venue">IEEE 65th International Midwest Symposium on Circuits and Systems (MWSCAS)</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:0EnyYjriUFMC">Benchmark Comparisons of Spike-Based Reconfigurable Neuroprocessor Architectures for Control Applications</a><br><span class="authors">A. Z. Foshie, C. Rizzo, <b>H. Das</b>, C. H. Zheng, J. S. Plank, G. S. Rose</span><br><span class="venue">Great Lakes Symposium on VLSI (GLSVLSI), pp. 383-386</span> <span class="tag">Conference</span></li>
+<li data-kind="J"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:hqOjcs7Dif8C">Content-Adaptable ROI-Aware Video Storage for Power-Quality Scalable Mobile Streaming</a><br><span class="authors">A. Haidous, W. Oswald, <b>H. Das</b>, N. Gong</span><br><span class="venue">IEEE Access, vol. 10, pp. 26830-26848</span> <span class="tag">Journal</span></li>
+</ol>
+<h3 class="pub-year">2021</h3>
+<ol class="pubs">
+<li data-kind="J"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:Se3iqnhoufwC">Flexible Low-Cost Power-Efficient Video Memory with ECC-Adaptation</a><br><span class="authors"><b>H. Das</b>, A. A. Haidous, S. C. Smith, N. Gong</span><br><span class="venue">IEEE Transactions on Very Large Scale Integration (VLSI) Systems, vol. 29, no. 10</span> <span class="tag">Journal</span></li>
+</ol>
+<h3 class="pub-year">2020</h3>
+<ol class="pubs">
+<li data-kind="J"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:Zph67rFs4hoC">Application-Aware Quality-Energy Optimization: Mathematical Models Enabled Simultaneous Quality and Energy-Sensitive Optimal Memory Design</a><br><span class="authors">Y. Xu, <b>H. Das</b>, N. Gong</span><br><span class="venue">IEEE Transactions on Sustainable Computing, vol. 6, no. 4, pp. 559-571</span> <span class="tag">Journal</span></li>
+<li data-kind="T"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:_kc_bZDykSQC">Power-Efficient Adaptive Memory Design and Optimization for Video and Deep Learning</a><br><span class="authors"><b>H. Das</b></span><br><span class="venue">Ph.D. dissertation, North Dakota State University</span> <span class="tag">Thesis</span></li>
+</ol>
+<h3 class="pub-year">2019</h3>
+<ol class="pubs">
+<li data-kind="J"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:WF5omc3nYNoC">Memory Optimization for Energy-Efficient Differentially Private Deep Learning</a><br><span class="authors">J. Edstrom, <b>H. Das</b>, Y. Xu, N. Gong</span><br><span class="venue">IEEE Transactions on Very Large Scale Integration (VLSI) Systems, vol. 28, no. 2, pp. 307-316</span> <span class="tag">Journal</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:YsMSGLbcyi4C">Embedded Sensory Data Memory Optimization for IoT Edge Inference with Privacy, Accuracy, and Energy Efficiency</a><br><span class="authors">J. Edstrom, <b>H. Das</b>, Y. Xu, N. Gong</span><br><span class="venue">4th ACM/IEEE Symposium on Edge Computing (SEC)</span> <span class="tag">Conference</span></li>
+<li data-kind="J"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:IjCSPb-OGe4C">On Mathematical Models of Optimal Video Memory Design</a><br><span class="authors">Y. Xu, <b>H. Das</b>, Y. Gong, N. Gong</span><br><span class="venue">IEEE Transactions on Circuits and Systems for Video Technology, vol. 30, no. 1, pp. 256-266</span> <span class="tag">Journal</span></li>
+</ol>
+<h3 class="pub-year">2016</h3>
+<ol class="pubs">
+<li data-kind="J"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:2osOgNQ5qMEC">A Logic-Compatible Embedded DRAM Utilizing Common-Body Toggled Capacitive Cross-Talk</a><br><span class="authors">W. Cheng, <b>H. Das</b>, Y. Chung</span><br><span class="venue">Journal of Semiconductor Technology and Science, vol. 16, no. 6, pp. 781-792</span> <span class="tag">Journal</span></li>
+</ol>
+<h3 class="pub-year">2015</h3>
+<ol class="pubs">
+<li data-kind="J"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:d1gkVwhDpl0C">Built-in Parasitic-Diode-Based Charge Injection Technique Enhancing Data Retention of Gain Cell DRAM</a><br><span class="authors">Y. Chung, W. Cheng, <b>H. Das</b></span><br><span class="venue">Electronics Letters, vol. 51, no. 23, pp. 1854-1855</span> <span class="tag">Journal</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:u-x6o8ySG0sC">Experimental N-Style Two-Transistor eDRAM in Logic CMOS Technology</a><br><span class="authors"><b>H. Das</b>, S. Manisankar, W. Cheng, Y. Chung</span><br><span class="venue">IEEE International Conference on Electron Devices and Solid-State Circuits (EDSSC)</span> <span class="tag">Conference</span></li>
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:kNdYIx-mwKoC">A Gain Cell eDRAM in Logic CMOS Technology</a><br><span class="authors">W. Cheng, <b>H. Das</b>, S. Manisankar, Y. Chung</span><br> <span class="tag">Conference</span></li>
+</ol>
+<h3 class="pub-year">2014</h3>
+<ol class="pubs">
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:u5HHmVD_uO8C">A Gain Cell Based Embedded DRAM with Fully-Restoring Write-Back Scheme</a><br><span class="authors">W. Cheng, <b>H. Das</b>, H. Zheng, B. Zhou, Y. Chung</span><br><span class="venue">International SoC Design Conference (ISOCC), pp. 116-117</span> <span class="tag">Conference</span></li>
+</ol>
+<h3 class="pub-year">2012</h3>
+<ol class="pubs">
+<li data-kind="C"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:zYLM7Y9cAGgC">Diversity Combining Techniques under Employment of Generalized Receiver in Wireless Communication Systems with Rayleigh Fading Channel</a><br><span class="authors">D. Das, <b>H. Das</b>, M. S. Shbat, V. Tuzlukov</span><br><span class="venue">Global Engineering, Science and Technology Conference</span> <span class="tag">Conference</span></li>
+</ol>
+    </div>
+  </section>
+
   <section id="teaching">
     <h2>Teaching</h2>
     <div class="card">
       <h3>ECEN 4303/5080: Digital Integrated Circuit Design</h3>
-      <div class="sub">[Term] · [Days and time] · [Room]</div>
-      <p>[One or two lines on the course. Link to syllabus or lecture material.]</p>
+      <div class="sub">Oklahoma State University</div>
+      <p>CMOS logic, SRAM and memory design, timing, power, and full-custom layout with Cadence Virtuoso.</p>
     </div>
     <div class="card">
       <h3>ECEN 2233: Digital Logic Design</h3>
-      <div class="sub">[Term] · [Days and time] · [Room]</div>
-      <p>[One or two lines on the course.]</p>
+      <div class="sub">Oklahoma State University</div>
+      <p>Boolean algebra, combinational and sequential logic, state machines, and HDL-based design.</p>
     </div>
   </section>
 
-  <!-- Research with images -->
-  <section id="research">
-    <h2>Research</h2>
-    <div class="grid">
-      <div class="item">
-        <img src="images/topic-1.jpg" alt="">
-        <h3>[Topic 1]</h3>
-        <p>[Two-sentence blurb.]</p>
-      </div>
-      <div class="item">
-        <img src="images/topic-2.jpg" alt="">
-        <h3>[Topic 2]</h3>
-        <p>[Two-sentence blurb.]</p>
-      </div>
-      <div class="item">
-        <img src="images/topic-3.jpg" alt="">
-        <h3>[Topic 3]</h3>
-        <p>[Two-sentence blurb.]</p>
-      </div>
-    </div>
-    <h3 style="margin-top:1.5rem">Open-Source Projects</h3>
-    <ul>
-      <li><a href="#">[Repository name]</a>: [one line]</li>
-      <li><a href="#">[Repository name]</a>: [one line]</li>
-    </ul>
-  </section>
-
-  <!-- Awards -->
   <section id="awards">
     <h2>Honors and Awards</h2>
     <div class="sort">Sort:
@@ -257,13 +260,17 @@
       <button data-sort="oldest" data-target="awards-list">Oldest</button>
     </div>
     <ul class="dated" id="awards-list">
-      <li><time datetime="2026">2026</time><span>Best Paper Award, DCAS 2026</span></li>
-      <li><time datetime="2026">2026</time><span>Best Poster Award, GLSVLSI 2026</span></li>
-      <li><time datetime="2025">[Year]</time><span>[Award]</span></li>
+      <li><time datetime="2026-06">2026</time><span>Best Paper Award, IEEE Dallas Circuits and Systems Conference (DCAS 2026)</span></li>
+      <li><time datetime="2026-06">2026</time><span>Best Poster Award, ACM Great Lakes Symposium on VLSI (GLSVLSI 2026)</span></li>
+    </ul>
+    <h3 style="margin-top:1.5rem">Professional Service</h3>
+    <ul>
+      <li>Associate Editor, IEEE Open Journal of Circuits and Systems</li>
+      <li>Workshops and Tutorials Co-Chair, ISQED 2027</li>
+      <li>IEEE Senior Member</li>
     </ul>
   </section>
 
-  <!-- News -->
   <section id="news">
     <h2>News</h2>
     <div class="sort">Sort:
@@ -271,13 +278,23 @@
       <button data-sort="oldest" data-target="news-list">Oldest</button>
     </div>
     <ul class="dated" id="news-list">
-      <li><time datetime="2026-12-01">Dec 2026</time><span>[News item]</span></li>
-      <li><time datetime="2026-11-01">Nov 2026</time><span>[News item]</span></li>
-      <li><time datetime="2026-10-01">Oct 2026</time><span>[News item]</span></li>
-      <li hidden><time datetime="2026-09-01">Sep 2026</time><span>[News item]</span></li>
-      <li hidden><time datetime="2026-08-01">Aug 2026</time><span>[News item]</span></li>
+      <li><time datetime="2026-11-01">Nov 2026</time><span>"Scaled SRAM for Energy-Efficient Neural Network Training" published in IEEE TCAS-AI.</span></li>
+      <li><time datetime="2026-06-15">2026</time><span>Best Paper Award at IEEE DCAS 2026.</span></li>
+      <li><time datetime="2026-06-10">2026</time><span>Best Poster Award at GLSVLSI 2026.</span></li>
+      <li><time datetime="2026-06-01">2026</time><span>Two DAS Lab papers accepted at GLSVLSI 2026 and four at DCAS 2026.</span></li>
+      <li><time datetime="2025-07-01">2025</time><span>"Leveraging Stochasticity in Memristive Synapses" published in npj Unconventional Computing.</span></li>
+      <li hidden><time datetime="2025-05-01">2025</time><span>"Low-Cost Low-Power Failure-Tunable Memory for Differential Privacy" published in IEEE TCAS-II.</span></li>
+      <li hidden><time datetime="2024-08-15">Fall 2024</time><span>Joined Oklahoma State University as Assistant Professor and founded the DAS Lab.</span></li>
+      <li hidden><time datetime="2024-04-01">Apr 2024</time><span>"Enhanced Read Resolution in Reconfigurable Memristive Synapses" published in Scientific Reports.</span></li>
     </ul>
     <button class="more" id="load-more">Load More</button>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>ES 265, School of Electrical and Computer Engineering<br>Oklahoma State University, Stillwater, OK 74075<br>
+    <a href="mailto:hritom.das@okstate.edu">hritom.das@okstate.edu</a> · 405-744-5252</p>
+    <p>DAS Lab is located in ATRC 306. Prospective Ph.D. students with interests in neuromorphic hardware, memory design, or hardware security are welcome to email with a CV and a short statement of interest.</p>
   </section>
 
 </main>
@@ -286,8 +303,8 @@
   <div class="foot-inner">
     <div>© <span id="year"></span> Hritom Das · Oklahoma State University</div>
     <ul>
-      <li><a href="https://sites.google.com/view/daslab-osu">DAS Lab</a></li>
       <li><a href="https://scholar.google.com/citations?user=EP6x7-8AAAAJ">Google Scholar</a></li>
+      <li><a href="https://github.com/HDASLab">GitHub</a></li>
       <li><a href="mailto:hritom.das@okstate.edu">Contact</a></li>
     </ul>
   </div>
@@ -295,8 +312,6 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Newest / oldest toggles for dated lists
   document.querySelectorAll('.sort button').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var list = document.getElementById(btn.dataset.target);
@@ -311,13 +326,22 @@
       btn.classList.add('active');
     });
   });
-
-  // Load More reveals hidden news items
   var more = document.getElementById('load-more');
   more.addEventListener('click', function () {
-    var hidden = document.querySelectorAll('#news-list li[hidden]');
-    Array.from(hidden).slice(0, 5).forEach(function (li) { li.hidden = false; });
+    Array.from(document.querySelectorAll('#news-list li[hidden]')).slice(0, 5).forEach(function (li) { li.hidden = false; });
     if (document.querySelectorAll('#news-list li[hidden]').length === 0) more.hidden = true;
+  });
+  document.querySelectorAll('.filter button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.dataset.kind;
+      document.querySelectorAll('#publist li').forEach(function (li) { li.hidden = (k !== 'all' && li.dataset.kind !== k); });
+      document.querySelectorAll('#publist .pub-year').forEach(function (h) {
+        var ol = h.nextElementSibling;
+        h.hidden = !Array.from(ol.children).some(function (li) { return !li.hidden; });
+      });
+      btn.parentElement.querySelectorAll('button').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
   });
 </script>
 </body>
