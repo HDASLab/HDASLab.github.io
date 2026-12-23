@@ -51,17 +51,17 @@
       #campus iframe.auto{pointer-events:none}
     </style>
     <script>
-      /* Page-wide, muted, looping, no controls. Visitors who ask for reduced motion click to start it. */
+      /* Aerial campus footage by Skyhawk UAS (youtube.com/watch?v=o9m-Z9gLKaw). Page-wide, muted, looping, no controls. Visitors who ask for reduced motion click to start it. */
       (function(){
-        var id='7_VAuGomTLI', f=document.getElementById('campus-video'), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var id='o9m-Z9gLKaw', end=114, f=document.getElementById('campus-video'), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
         if(!still){f.className='auto'; f.tabIndex=-1;}
         f.src='https://www.youtube-nocookie.com/embed/'+id+'?mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0&controls=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(still?'':'&autoplay=1');
-        /* Keep YouTube subtitles off, and jump back just before the end so its title screen does not return on each loop. */
+        /* Keep YouTube subtitles off, and jump back at 'end' seconds, before the closing text and YouTube's title screen. */
         window.onYouTubeIframeAPIReady=function(){
           function off(e){try{e.target.setOption('captions','track',{}); e.target.unloadModule('captions');}catch(x){}}
           new YT.Player(f,{events:{onReady:function(e){
             off(e);
-            setInterval(function(){var p=e.target,d=p.getDuration(); if(d>0&&p.getPlayerState()===1&&p.getCurrentTime()>d-1.5) p.seekTo(0,true);},250);
+            setInterval(function(){var p=e.target; if(p.getPlayerState()===1&&p.getCurrentTime()>=end) p.seekTo(0,true);},250);
           },onApiChange:off,onStateChange:function(e){if(e.data===1) off(e);}}});
         };
         var t=document.createElement('script'); t.src='https://www.youtube.com/iframe_api'; document.head.appendChild(t);
