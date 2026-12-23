@@ -81,10 +81,11 @@ ol.pubs li:hover,main.cv ol li:hover{transform:scale(1.02);background:#eef3ff;bo
 
 /* Home page: About section */
 #about h3{margin:1.4rem 0 .7rem}
-.about-bg{display:grid;grid-template-columns:1fr 1fr;gap:0 2.5rem}
+.about-bg{display:grid;grid-template-columns:1fr 1fr;gap:0 2.5rem;position:relative}
+.about-bg::before{content:"";position:absolute;top:1.4rem;bottom:.65rem;left:50%;width:4px;margin-left:-3px;border:solid #0b2e6b;border-width:0 1px}
 .about-bg .wide{grid-column:1/-1}
 .about-bg ul{list-style:none;margin:0;padding:0}
 .about-bg .wide ul{display:grid;grid-template-columns:1fr 1fr;gap:0 2.5rem}
 .about-bg li{display:grid;grid-template-columns:7rem 1fr;gap:.75rem;margin:0;padding:.65rem 0;border-top:1px solid var(--rule);font-size:1rem;line-height:1.45}
 .about-bg .when{white-space:nowrap}
-@media (max-width:760px){.about-bg,.about-bg .wide ul{grid-template-columns:1fr}}
+@media (max-width:760px){.about-bg,.about-bg .wide ul{grid-template-columns:1fr} .about-bg::before{display:none}}
