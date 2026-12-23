@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research | Hritom Das</title>
 <meta name="description" content="Hritom Das, Assistant Professor of Electrical and Computer Engineering at Oklahoma State University. Neuromorphic computing, emerging memory, low-power circuits, hardware privacy and security.">
-<link rel="stylesheet" href="style.css?v=64">
+<link rel="stylesheet" href="style.css?v=65">
 </head>
 <body>
 
@@ -26,9 +26,184 @@
 </header>
 
 <main>
-  <section id="explore">
-    <h2>Explore Our Research</h2>
-    <p class="hint">To choose projects, check the boxes of the categories, topics and techniques.</p>
+  <div class="rtabs" role="tablist" aria-label="Research">
+    <a role="tab" id="tab-projects" href="#current-projects" aria-controls="current-projects">Projects</a>
+    <a role="tab" id="tab-papers" href="#papers" aria-controls="papers">Published Papers</a>
+  </div>
+  <section id="current-projects" role="tabpanel" aria-labelledby="tab-projects">
+    <h2>Current Projects</h2>
+    <p class="hint">What the lab is working on now. Select a project to see more.</p>
+    <div class="pgrid">
+      <button type="button" class="pcard" aria-expanded="false" aria-controls="on-chip-learning">
+        <span class="pstatus">Ongoing</span>
+        <span class="ptitle">Brain-inspired processors that learn on the chip</span>
+        <span class="pprob">Most AI chips are trained elsewhere and stop learning once they are in use.</span>
+        <span class="pmore"></span>
+      </button>
+      <div class="ppanel" id="on-chip-learning" role="region" aria-label="Brain-inspired processors that learn on the chip">
+        <h3>Brain-inspired processors that learn on the chip</h3>
+        <div class="pcols">
+          <div>
+            <h4>What we’re building</h4>
+            <p>Neuron and synapse circuits that adjust themselves as they run, so a chip can keep learning after it is deployed. We design the circuits together with the spiking neural networks that run on them.</p>
+            <h4>Students</h4>
+            <p>Soumya Swaraj Mondal</p>
+          </div>
+          <figure><svg viewBox="0 0 320 180" role="img" aria-label="Input neurons connect to an output neuron, and its spikes adjust the connections" font-family="Times New Roman,Times,serif"><path d="M58 30L164 80" stroke="#0b2e6b" stroke-width="2"/><circle cx="48" cy="30" r="11" fill="#e6efff" stroke="#0b2e6b" stroke-width="2"/><path d="M58 80L164 80" stroke="#0b2e6b" stroke-width="5"/><circle cx="48" cy="80" r="11" fill="#e6efff" stroke="#0b2e6b" stroke-width="2"/><path d="M58 130L164 80" stroke="#0b2e6b" stroke-width="3"/><circle cx="48" cy="130" r="11" fill="#e6efff" stroke="#0b2e6b" stroke-width="2"/><circle cx="184" cy="80" r="23" fill="#0b2e6b"/><path d="M207 80h28l5-34 6 46 4-12h40" fill="none" stroke="#0b2e6b" stroke-width="2"/><path d="M262 92C250 150 150 152 116 104" fill="none" stroke="#1f95ff" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M114 115l1-13 11 7" fill="none" stroke="#1f95ff" stroke-width="2.5"/><text x="196" y="166" font-size="15" fill="#000" text-anchor="middle">Output spikes adjust the connections</text></svg></figure>
+        </div>
+        <h4>Published papers</h4>
+        <ul class="ppapers">
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:M05iB0D1s5AC">A Homeostatic Plasticity-Enabled CMOS Neuron for Energy-Efficient Neuromorphic Application</a> <span class="venue">GLSVLSI 2026</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:35N4QoGY0k4C">FEAGI: A Deterministic and Composable Neuromorphic Framework</a> <span class="venue">DCAS 2026</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:j3f4tGmQtD8C">Hardware-Application Co-Design to Evaluate the Performance of an STDP-Based Reservoir Computer</a> <span class="venue">ISVLSI 2024</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:_Qo2XoVZTnwC">Hardware Software Co-Design for Leveraging STDP in a Memristive Neuroprocessor</a> <span class="venue">Neuromorphic Comput. Eng. 2024</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:TQgYirikUcIC">Homeostatic Plasticity in a Leaky Integrate and Fire Neuron Using Tunable Leak</a> <span class="venue">MWSCAS 2023</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:mB3voiENLucC">Spike-Driven Synaptic Plasticity for a Memristive Neuromorphic Core</a> <span class="venue">MWSCAS 2023</span></li>
+        </ul>
+      </div>
+      <button type="button" class="pcard" aria-expanded="false" aria-controls="memristor-computing">
+        <span class="pstatus">Ongoing</span>
+        <span class="ptitle">Computing inside memristor memory</span>
+        <span class="pprob">Computers spend much of their energy moving data between memory and processor.</span>
+        <span class="pmore"></span>
+      </button>
+      <div class="ppanel" id="memristor-computing" role="region" aria-label="Computing inside memristor memory">
+        <h3>Computing inside memristor memory</h3>
+        <div class="pcols">
+          <div>
+            <h4>What we’re building</h4>
+            <p>Arrays of memristors, small devices that store a value as resistance, that compute where the data already sits. We also model how real devices vary and fail, so the results stay reliable.</p>
+            <h4>Students</h4>
+            <p>Soumya Swaraj Mondal</p>
+            <h4>Collaborators</h4>
+            <p>Dr. Garrett Rose, Dr. Nathaniel Cady</p>
+          </div>
+          <figure><svg viewBox="0 0 320 180" role="img" aria-label="A grid of memristors: inputs enter on rows and results add up on columns" font-family="Times New Roman,Times,serif"><path d="M70 32H262" stroke="#0b2e6b" stroke-width="2"/><path d="M70 64H262" stroke="#0b2e6b" stroke-width="2"/><path d="M70 96H262" stroke="#0b2e6b" stroke-width="2"/><path d="M105 18V126M100 119l5 7 5-7" fill="none" stroke="#0b2e6b" stroke-width="2"/><path d="M150 18V126M145 119l5 7 5-7" fill="none" stroke="#0b2e6b" stroke-width="2"/><path d="M195 18V126M190 119l5 7 5-7" fill="none" stroke="#0b2e6b" stroke-width="2"/><path d="M240 18V126M235 119l5 7 5-7" fill="none" stroke="#0b2e6b" stroke-width="2"/><circle cx="105" cy="32" r="9" fill="#1f95ff" stroke="#fff" stroke-width="1.5"/><circle cx="150" cy="32" r="6" fill="#1f95ff" stroke="#fff" stroke-width="1.5"/><circle cx="195" cy="32" r="11" fill="#1f95ff" stroke="#fff" stroke-width="1.5"/><circle cx="240" cy="32" r="7" fill="#1f95ff" stroke="#fff" stroke-width="1.5"/><circle cx="105" cy="64" r="6" fill="#1f95ff" stroke="#fff" stroke-width="1.5"/><circle cx="150" cy="64" r="11" fill="#1f95ff" stroke="#fff" stroke-width="1.5"/><circle cx="195" cy="64" r="8" fill="#1f95ff" stroke="#fff" stroke-width="1.5"/><circle cx="240" cy="64" r="10" fill="#1f95ff" stroke="#fff" stroke-width="1.5"/><circle cx="105" cy="96" r="11" fill="#1f95ff" stroke="#fff" stroke-width="1.5"/><circle cx="150" cy="96" r="7" fill="#1f95ff" stroke="#fff" stroke-width="1.5"/><circle cx="195" cy="96" r="6" fill="#1f95ff" stroke="#fff" stroke-width="1.5"/><circle cx="240" cy="96" r="9" fill="#1f95ff" stroke="#fff" stroke-width="1.5"/><text x="38" y="69" font-size="15" fill="#000" text-anchor="middle">Inputs</text><text x="172" y="150" font-size="15" fill="#000" text-anchor="middle">Results add up on each column</text></svg></figure>
+        </div>
+        <h4>Published papers</h4>
+        <ul class="ppapers">
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:HoB7MX3m0LUC">Neuroprocessor Noise Resilience Using HfO2-Based Synapses</a> <span class="venue">ICONS 2026</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:vV6vV6tmYwMC">Low-Complexity Rule-Based Greedy Optimization of Refractory Periods for In-Memory SNN</a> <span class="venue">DCAS 2026</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:NaGl4SEjCO4C">On-Chip Row Pruning for One-Hot Encoded SNNs in Memristive Dot Product Engines</a> <span class="venue">MWSCAS 2025</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:JV2RwH3_ST0C">In-Memory Template Matching with Approximated PCC Computation Leveraging Memristive System</a> <span class="venue">ISQED 2025</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:maZDTaKrznsC">Leveraging Stochasticity in Memristive Synapses for Efficient and Reliable Neuromorphic Systems</a> <span class="venue">npj Unconventional Computing 2025</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:TFP_iSt0sucC">A Memristive Reconfigurable Neuromorphic Array for Neuro-Inspired Dynamic Architectures</a> <span class="venue">ISVLSI 2024</span></li>
+        </ul>
+      </div>
+      <button type="button" class="pcard" aria-expanded="false" aria-controls="video-memory">
+        <span class="pstatus">Ongoing</span>
+        <span class="ptitle">Low-power memory for 360° video and AR/VR</span>
+        <span class="pprob">360° video and headsets handle huge amounts of data, which drains the battery.</span>
+        <span class="pmore"></span>
+      </button>
+      <div class="ppanel" id="video-memory" role="region" aria-label="Low-power memory for 360° video and AR/VR">
+        <h3>Low-power memory for 360° video and AR/VR</h3>
+        <div class="pcols">
+          <div>
+            <h4>What we’re building</h4>
+            <p>Video memory that runs at a lower voltage and saves its best quality for the part of the scene that matters most to the viewer. Small errors are allowed where they are hard to see.</p>
+            <h4>Students</h4>
+            <p>Md Humaun Kabir, Ricardo Mulino</p>
+            <h4>Collaborators</h4>
+            <p>Dr. Na Gong, Dr. James Stine</p>
+          </div>
+          <figure><svg viewBox="0 0 320 180" role="img" aria-label="A video frame with full quality in the viewed area and lower power elsewhere" font-family="Times New Roman,Times,serif"><rect x="30" y="16" width="31" height="26" fill="#e6efff"/><rect x="30" y="44" width="31" height="26" fill="#e6efff"/><rect x="30" y="72" width="31" height="26" fill="#e6efff"/><rect x="30" y="100" width="31" height="26" fill="#e6efff"/><rect x="63" y="16" width="31" height="26" fill="#e6efff"/><rect x="63" y="44" width="31" height="26" fill="#e6efff"/><rect x="63" y="72" width="31" height="26" fill="#e6efff"/><rect x="63" y="100" width="31" height="26" fill="#e6efff"/><rect x="96" y="16" width="31" height="26" fill="#e6efff"/><rect x="96" y="44" width="31" height="26" fill="#e6efff"/><rect x="96" y="72" width="31" height="26" fill="#e6efff"/><rect x="96" y="100" width="31" height="26" fill="#e6efff"/><rect x="129" y="16" width="31" height="26" fill="#e6efff"/><rect x="129" y="44" width="31" height="26" fill="#0b2e6b"/><rect x="129" y="72" width="31" height="26" fill="#0b2e6b"/><rect x="129" y="100" width="31" height="26" fill="#e6efff"/><rect x="162" y="16" width="31" height="26" fill="#e6efff"/><rect x="162" y="44" width="31" height="26" fill="#0b2e6b"/><rect x="162" y="72" width="31" height="26" fill="#0b2e6b"/><rect x="162" y="100" width="31" height="26" fill="#e6efff"/><rect x="195" y="16" width="31" height="26" fill="#e6efff"/><rect x="195" y="44" width="31" height="26" fill="#0b2e6b"/><rect x="195" y="72" width="31" height="26" fill="#0b2e6b"/><rect x="195" y="100" width="31" height="26" fill="#e6efff"/><rect x="228" y="16" width="31" height="26" fill="#e6efff"/><rect x="228" y="44" width="31" height="26" fill="#e6efff"/><rect x="228" y="72" width="31" height="26" fill="#e6efff"/><rect x="228" y="100" width="31" height="26" fill="#e6efff"/><rect x="261" y="16" width="31" height="26" fill="#e6efff"/><rect x="261" y="44" width="31" height="26" fill="#e6efff"/><rect x="261" y="72" width="31" height="26" fill="#e6efff"/><rect x="261" y="100" width="31" height="26" fill="#e6efff"/><rect x="127" y="42" width="99" height="58" fill="none" stroke="#1f95ff" stroke-width="3"/><rect x="34" y="142" width="13" height="13" fill="#0b2e6b"/><text x="53" y="154" font-size="15">Full quality</text><rect x="168" y="142" width="13" height="13" fill="#e6efff" stroke="#0b2e6b"/><text x="187" y="154" font-size="15">Lower power</text></svg></figure>
+        </div>
+        <h4>Published papers</h4>
+        <ul class="ppapers">
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:SeFeTyx0c_EC">Power-Efficient Pre-Encoder and Post-Decoder Memory Architecture for 360° Video at Edge</a> <span class="venue">MWSCAS 2026</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:g5m5HwL7SMYC">Adaptive Post-Decoder Memory for Low-Power 360° Video</a> <span class="venue">GLSVLSI 2026</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:lSLTfruPkqcC">Memory-Aware ROI-Based Power-Efficient 360-Degree Video Processing</a> <span class="venue">DCAS 2026</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:3s1wT3WcHBgC">SPORT: Spherical-PSNR-Optimized tRuncaTion for Power-Efficient 360-Degree Video Systems</a> <span class="venue">IEEE JETCAS 2026</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:4DMP91E08xMC">Approximate Memory for Low-Power Video Applications</a> <span class="venue">IEEE Access 2023</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:hqOjcs7Dif8C">Content-Adaptable ROI-Aware Video Storage for Power-Quality Scalable Mobile Streaming</a> <span class="venue">IEEE Access 2022</span></li>
+        </ul>
+      </div>
+      <button type="button" class="pcard" aria-expanded="false" aria-controls="private-memory">
+        <span class="pstatus">Ongoing</span>
+        <span class="ptitle">Memory that protects privacy by design</span>
+        <span class="pprob">Protecting personal data usually takes extra computing that small devices can’t spare.</span>
+        <span class="pmore"></span>
+      </button>
+      <div class="ppanel" id="private-memory" role="region" aria-label="Memory that protects privacy by design">
+        <h3>Memory that protects privacy by design</h3>
+        <div class="pcols">
+          <div>
+            <h4>What we’re building</h4>
+            <p>Low-voltage memory whose own bit errors supply the random noise that differential privacy needs. Data is protected as it is stored, with little extra computing.</p>
+            <h4>Collaborators</h4>
+            <p>Dr. Na Gong</p>
+          </div>
+          <figure><svg viewBox="0 0 320 180" role="img" aria-label="Data passes through memory that flips some bits at random and comes out private" font-family="Times New Roman,Times,serif"><rect x="8" y="52" width="72" height="50" rx="6" fill="#fff" stroke="#0b2e6b" stroke-width="2"/><text x="44" y="82" font-size="15" fill="#000" text-anchor="middle">Data</text><path d="M82 77H110M103 72l7 5-7 5" fill="none" stroke="#0b2e6b" stroke-width="2"/><rect x="114" y="28" width="98" height="98" rx="6" fill="#e6efff" stroke="#0b2e6b" stroke-width="2"/><text x="130" y="50" font-size="17" text-anchor="middle" fill="#0b2e6b" font-weight="400">1</text><text x="152" y="50" font-size="17" text-anchor="middle" fill="#0b2e6b" font-weight="400">0</text><text x="174" y="50" font-size="17" text-anchor="middle" fill="#1f95ff" font-weight="700">1</text><text x="196" y="50" font-size="17" text-anchor="middle" fill="#0b2e6b" font-weight="400">1</text><text x="130" y="73" font-size="17" text-anchor="middle" fill="#0b2e6b" font-weight="400">0</text><text x="152" y="73" font-size="17" text-anchor="middle" fill="#0b2e6b" font-weight="400">1</text><text x="174" y="73" font-size="17" text-anchor="middle" fill="#0b2e6b" font-weight="400">0</text><text x="196" y="73" font-size="17" text-anchor="middle" fill="#1f95ff" font-weight="700">0</text><text x="130" y="96" font-size="17" text-anchor="middle" fill="#0b2e6b" font-weight="400">1</text><text x="152" y="96" font-size="17" text-anchor="middle" fill="#1f95ff" font-weight="700">1</text><text x="174" y="96" font-size="17" text-anchor="middle" fill="#0b2e6b" font-weight="400">1</text><text x="196" y="96" font-size="17" text-anchor="middle" fill="#0b2e6b" font-weight="400">0</text><text x="130" y="119" font-size="17" text-anchor="middle" fill="#1f95ff" font-weight="700">0</text><text x="152" y="119" font-size="17" text-anchor="middle" fill="#0b2e6b" font-weight="400">1</text><text x="174" y="119" font-size="17" text-anchor="middle" fill="#0b2e6b" font-weight="400">0</text><text x="196" y="119" font-size="17" text-anchor="middle" fill="#0b2e6b" font-weight="400">1</text><path d="M214 77H236M229 72l7 5-7 5" fill="none" stroke="#0b2e6b" stroke-width="2"/><rect x="240" y="52" width="74" height="50" rx="6" fill="#0b2e6b"/><text x="277" y="73" font-size="15" fill="#fff" text-anchor="middle">Private<tspan x="277" dy="18">data</tspan></text><text x="163" y="152" font-size="15" fill="#000" text-anchor="middle">Memory flips some bits at random</text></svg></figure>
+        </div>
+        <h4>Published papers</h4>
+        <ul class="ppapers">
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:M3NEmzRMIkIC">Low-Cost Low-Power Failure-Tunable Memory for Differential Privacy</a> <span class="venue">IEEE TCAS-II 2025</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:O3NaXMp0MMsC">Privacy by Design via Novel Memory Technologies</a> <span class="venue">COINS 2025</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:R3hNpaxXUhUC">Two Birds with One Stone: Differential Privacy by Low-Power SRAM Memory</a> <span class="venue">IEEE TDSC 2024</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:bEWYMUwI8FkC">Low-Power and Computing-Free Privacy Design for IoT Systems</a> <span class="venue">ISVLSI 2024</span></li>
+        </ul>
+      </div>
+      <button type="button" class="pcard" aria-expanded="false" aria-controls="training-memory">
+        <span class="pstatus">Ongoing</span>
+        <span class="ptitle">Energy-efficient memory for training neural networks</span>
+        <span class="pprob">Training a neural network takes a lot of energy, and much of it goes to memory.</span>
+        <span class="pmore"></span>
+      </button>
+      <div class="ppanel" id="training-memory" role="region" aria-label="Energy-efficient memory for training neural networks">
+        <h3>Energy-efficient memory for training neural networks</h3>
+        <div class="pcols">
+          <div>
+            <h4>What we’re building</h4>
+            <p>On-chip memory (SRAM) that runs at reduced voltage during training. We design the circuit and the training algorithm together, to save energy while protecting accuracy.</p>
+            <h4>Students</h4>
+            <p>Md Humaun Kabir</p>
+          </div>
+          <figure><svg viewBox="0 0 320 180" role="img" aria-label="Low-voltage memory and neural network training exchange weights repeatedly" font-family="Times New Roman,Times,serif"><rect x="22" y="46" width="108" height="62" rx="6" fill="#e6efff" stroke="#0b2e6b" stroke-width="2"/><text x="76" y="73" font-size="15" fill="#000" text-anchor="middle">Low-voltage<tspan x="76" dy="18">memory</tspan></text><rect x="190" y="46" width="108" height="62" rx="6" fill="#0b2e6b"/><text x="244" y="73" font-size="15" fill="#fff" text-anchor="middle">Neural network<tspan x="244" dy="18">training</tspan></text><path d="M133 64H186M179 59l7 5-7 5" fill="none" stroke="#0b2e6b" stroke-width="2"/><path d="M187 90H134M141 85l-7 5 7 5" fill="none" stroke="#0b2e6b" stroke-width="2"/><text x="160" y="140" font-size="15" fill="#000" text-anchor="middle">Weights are read and updated</text><text x="160" y="158" font-size="15" fill="#000" text-anchor="middle">again and again</text></svg></figure>
+        </div>
+        <h4>Published papers</h4>
+        <ul class="ppapers">
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:ZHo1McVdvXMC">Scaled SRAM for Energy-Efficient Neural Network Training: A Circuit-Algorithm Co-Design Analysis</a> <span class="venue">IEEE TCAS-AI 2026</span></li>
+          <li><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:WF5omc3nYNoC">Memory Optimization for Energy-Efficient Differentially Private Deep Learning</a> <span class="venue">IEEE TVLSI 2019</span></li>
+        </ul>
+      </div>
+      <button type="button" class="pcard" aria-expanded="false" aria-controls="neuromorphic-security">
+        <span class="pstatus">Ongoing</span>
+        <span class="ptitle">Neuromorphic security</span>
+        <span class="pprob">Brain-inspired hardware needs to be secure as well as efficient.</span>
+        <span class="pmore"></span>
+      </button>
+      <div class="ppanel" id="neuromorphic-security" role="region" aria-label="Neuromorphic security">
+        <h3>Neuromorphic security</h3>
+        <div class="pcols nofig">
+          <div>
+            <h4>What we’re building</h4>
+            <p>Security for neuromorphic hardware. More details are coming soon.</p>
+            <h4>Collaborators</h4>
+            <p>Dr. Swaroop Ghosh</p>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="pcard" aria-expanded="false" aria-controls="adiabatic-memory">
+        <span class="pstatus">Ongoing</span>
+        <span class="ptitle">Adiabatic memory for data centers</span>
+        <span class="pprob">Data centers are resource-hungry, and memory is part of the load.</span>
+        <span class="pmore"></span>
+      </button>
+      <div class="ppanel" id="adiabatic-memory" role="region" aria-label="Adiabatic memory for data centers">
+        <h3>Adiabatic memory for data centers</h3>
+        <div class="pcols nofig">
+          <div>
+            <h4>What we’re building</h4>
+            <p>Adiabatic memory for resource-hungry data centers. More details are coming soon.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="papers" role="tabpanel" aria-labelledby="tab-papers">
+    <h2>Published Papers</h2>
+    <p class="hint">Selected papers. To narrow the list, choose categories, topics or techniques. The full list is on the <a href="publications.html">Publications</a> page.</p>
     <div class="cats">
       <button class="cat" data-cat="neuro">Neuromorphic &amp; In-Memory Computing</button>
       <button class="cat" data-cat="memory">Low-Power Memory &amp; Secure Hardware</button>
@@ -56,8 +231,8 @@
       <label><input type="checkbox" value="cosim"> Hardware-Application Co-Design</label>
       <label><input type="checkbox" value="toolchain"> Design Automation &amp; Toolchains</label>
     </div>
-    <div class="count"><span id="proj-count"></span> <button type="button" id="clear-filters" class="linkbtn">Clear filters</button></div>
-    <ul class="projects" id="projects">
+    <div class="count"><span id="paper-count"></span> <button type="button" id="clear-filters" class="linkbtn">Clear filters</button></div>
+    <ul class="projects" id="paper-list">
       <li class="proj" data-cat="memory" data-tags="training approximate voltage-scaling cosim"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:ZHo1McVdvXMC">Scaled SRAM for Energy-Efficient Neural Network Training</a> <span class="venue">IEEE TCAS-AI 2026</span></li>
       <li class="proj" data-cat="neuro" data-tags="snn plasticity cmos-design"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:M05iB0D1s5AC">A Homeostatic Plasticity-Enabled CMOS Neuron</a> <span class="venue">GLSVLSI 2026</span></li>
       <li class="proj" data-cat="neuro" data-tags="snn cosim toolchain"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:35N4QoGY0k4C">FEAGI: A Deterministic and Composable Neuromorphic Framework</a> <span class="venue">DCAS 2026</span></li>
@@ -66,6 +241,7 @@
       <li class="proj" data-cat="memory" data-tags="video approximate voltage-scaling roi"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:SeFeTyx0c_EC">Power-Efficient Pre-Encoder and Post-Decoder Memory for 360° Video</a> <span class="venue">MWSCAS 2026</span></li>
       <li class="proj" data-cat="memory" data-tags="video approximate voltage-scaling roi"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:g5m5HwL7SMYC">Adaptive Post-Decoder Memory for Low-Power 360° Video</a> <span class="venue">GLSVLSI 2026</span></li>
       <li class="proj" data-cat="memory" data-tags="video approximate roi"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:lSLTfruPkqcC">Memory-Aware ROI-Based Power-Efficient 360-Degree Video Processing</a> <span class="venue">DCAS 2026</span></li>
+      <li class="proj" data-cat="memory" data-tags="video approximate"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:3s1wT3WcHBgC">SPORT: Spherical-PSNR-Optimized tRuncaTion for Power-Efficient 360-Degree Video Systems</a> <span class="venue">IEEE JETCAS 2026</span></li>
       <li class="proj" data-cat="memory" data-tags="privacy approximate voltage-scaling"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:M3NEmzRMIkIC">Low-Cost Low-Power Failure-Tunable Memory for Differential Privacy</a> <span class="venue">IEEE TCAS-II 2025</span></li>
       <li class="proj" data-cat="memory" data-tags="privacy device-model"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:O3NaXMp0MMsC">Privacy by Design via Novel Memory Technologies</a> <span class="venue">COINS 2025</span></li>
       <li class="proj" data-cat="memory" data-tags="privacy approximate voltage-scaling"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:R3hNpaxXUhUC">Two Birds with One Stone: Differential Privacy by Low-Power SRAM Memory</a> <span class="venue">IEEE TDSC 2024</span></li>
@@ -78,8 +254,11 @@
       <li class="proj" data-cat="neuro" data-tags="snn plasticity cosim"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:j3f4tGmQtD8C">Hardware-Application Co-Design for an STDP-Based Reservoir Computer</a> <span class="venue">ISVLSI 2024</span></li>
       <li class="proj" data-cat="neuro" data-tags="snn plasticity memristor cosim"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:_Qo2XoVZTnwC">Hardware Software Co-Design for Leveraging STDP in a Memristive Neuroprocessor</a> <span class="venue">Neuromorphic Comput. Eng. 2024</span></li>
       <li class="proj" data-cat="neuro" data-tags="memristor device-model"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:M3ejUd6NZC8C">RFAM: Reset-Failure-Aware Model for HfO2-Based Memristors</a> <span class="venue">GLSVLSI 2023</span></li>
+      <li class="proj" data-cat="neuro" data-tags="snn plasticity cmos-design"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:TQgYirikUcIC">Homeostatic Plasticity in a Leaky Integrate and Fire Neuron Using Tunable Leak</a> <span class="venue">MWSCAS 2023</span></li>
+      <li class="proj" data-cat="neuro" data-tags="snn plasticity memristor"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:mB3voiENLucC">Spike-Driven Synaptic Plasticity for a Memristive Neuromorphic Core</a> <span class="venue">MWSCAS 2023</span></li>
       <li class="proj" data-cat="neuro" data-tags="snn memristor device-model cmos-design"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:Wp0gIr-vW9MC">An Efficient and Accurate Memristive Memory for Array-Based SNNs</a> <span class="venue">IEEE TCAS-I 2023</span></li>
       <li class="proj" data-cat="memory" data-tags="video approximate voltage-scaling"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:4DMP91E08xMC">Approximate Memory for Low-Power Video Applications</a> <span class="venue">IEEE Access 2023</span></li>
+      <li class="proj" data-cat="memory" data-tags="video roi"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:hqOjcs7Dif8C">Content-Adaptable ROI-Aware Video Storage for Power-Quality Scalable Mobile Streaming</a> <span class="venue">IEEE Access 2022</span></li>
       <li class="proj" data-cat="memory" data-tags="video approximate voltage-scaling"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:Se3iqnhoufwC">Flexible Low-Cost Power-Efficient Video Memory with ECC-Adaptation</a> <span class="venue">IEEE TVLSI 2021</span></li>
       <li class="proj" data-cat="memory" data-tags="privacy training voltage-scaling"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:WF5omc3nYNoC">Memory Optimization for Energy-Efficient Differentially Private Deep Learning</a> <span class="venue">IEEE TVLSI 2019</span></li>
       <li class="proj" data-cat="memory" data-tags="edge cosim"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:ldfaerwXgEUC">Canopy Temperature Sensor Data Optimization for Irrigation Scheduling</a> <span class="venue">DCAS 2026</span></li>
@@ -88,33 +267,6 @@
       <li class="proj" data-cat="memory" data-tags="edram cmos-design"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:u-x6o8ySG0sC">Experimental N-Style Two-Transistor eDRAM in Logic CMOS</a> <span class="venue">EDSSC 2015</span></li>
       <li class="proj" data-cat="memory" data-tags="edram cmos-design"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:2osOgNQ5qMEC">A Logic-Compatible Embedded DRAM Utilizing Common-Body Toggled Capacitive Cross-Talk</a> <span class="venue">JSTS 2016</span></li>
     </ul>
-  </section>
-  <section id="interests">
-    <h2>Research Areas</h2>
-    <div class="grid">
-      <div class="item"><h3>Neuromorphic computing</h3><p>Spiking neuroprocessors with STDP, homeostatic plasticity, and metaplasticity kept in silicon; hardware-application co-design; memristive reconfigurable neuromorphic arrays.</p></div>
-      <div class="item"><h3>Emerging memory technologies</h3><p>HfO2 memristive synapses, RRAM and PCM, crossbar dot-product engines, reliability-aware device models, and gain-cell eDRAM in logic CMOS.</p></div>
-      <div class="item"><h3>Low-power and approximate memory</h3><p>Voltage-scaled SRAM and eDRAM for video and deep learning, quality-energy co-optimization, ECC adaptation, and ROI-aware storage for 360-degree video.</p></div>
-      <div class="item"><h3>Hardware privacy and security</h3><p>Differential privacy injected in the memory path, computing-free local DP for IoT, and run-time adaptive plasticity as a hardware defense.</p></div>
-      <div class="item"><h3>Chip design and design automation</h3><p>Full-custom design and tapeout in Cadence Virtuoso, HLS-to-silicon flows for spiking encoders, and agentic toolchains for natural-language-to-silicon neuromorphic design.</p></div>
-      <div class="item"><h3>Edge intelligence</h3><p>TinyML on microcontrollers, event-camera sensing, batteryless tags, and low-cost AI-corrected sensors for agriculture.</p></div>
-    </div>
-  </section>
-
-  <section id="recent-work">
-    <h2>Recent Work</h2>
-    <div class="theme"><strong>Memory for energy-efficient neural network training</strong>
-      <div class="links"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:ZHo1McVdvXMC">Scaled SRAM for NN training (TCAS-AI 2026)</a></div></div>
-    <div class="theme"><strong>Neuromorphic processors with on-chip plasticity</strong>
-      <div class="links"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:M05iB0D1s5AC">Homeostatic CMOS neuron (GLSVLSI 2026)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:35N4QoGY0k4C">FEAGI framework (DCAS 2026)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:HoB7MX3m0LUC">HfO2 synapse noise resilience (ICONS 2026)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:maZDTaKrznsC">Stochastic memristive synapses (npj Unconv. Comput. 2025)</a></div></div>
-    <div class="theme"><strong>Memory architectures for 360-degree video at the edge</strong>
-      <div class="links"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:SeFeTyx0c_EC">Pre-encoder / post-decoder memory (MWSCAS 2026)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:g5m5HwL7SMYC">Adaptive post-decoder memory (GLSVLSI 2026)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:lSLTfruPkqcC">ROI-based 360° processing (DCAS 2026)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:3s1wT3WcHBgC">SPORT (arXiv 2026)</a></div></div>
-    <div class="theme"><strong>Privacy by design in memory</strong>
-      <div class="links"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:M3NEmzRMIkIC">Failure-tunable memory for differential privacy (TCAS-II 2025)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:O3NaXMp0MMsC">Privacy by design via novel memory (COINS 2025)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:R3hNpaxXUhUC">Differential privacy by low-power SRAM (TDSC 2024)</a></div></div>
-    <div class="theme"><strong>In-memory and in-sensor computing with memristors</strong>
-      <div class="links"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:vV6vV6tmYwMC">Refractory period optimization for in-memory SNN (DCAS 2026)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:NaGl4SEjCO4C">On-chip row pruning (MWSCAS 2025)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:JV2RwH3_ST0C">In-memory template matching (ISQED 2025)</a></div></div>
-    <div class="theme"><strong>Edge sensing applications</strong>
-      <div class="links"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:ldfaerwXgEUC">Canopy temperature sensing for irrigation (DCAS 2026)</a> <a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=EP6x7-8AAAAJ&citation_for_view=EP6x7-8AAAAJ:GnPB-g6toBAC">Vibe2Spike batteryless tags (ICONS 2025)</a></div></div>
   </section>
 </main>
 
@@ -128,6 +280,6 @@
     </ul>
   </div>
 </footer>
-<script src="site.js?v=4"></script>
+<script src="site.js?v=5"></script>
 </body>
 </html>

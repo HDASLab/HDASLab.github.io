@@ -38,7 +38,7 @@ document.querySelectorAll('.filter button').forEach(function (btn) {
 });
 
 (function(){
-  var list=document.getElementById('projects'); if(!list) return;
+  var list=document.getElementById('paper-list'); if(!list) return;
   var cats=document.querySelectorAll('.cat'), boxes=document.querySelectorAll('.chk input'), items=list.querySelectorAll('.proj');
   function sel(id){return Array.from(document.querySelectorAll('#'+id+' input:checked')).map(function(b){return b.value;});}
   function apply(){
@@ -50,10 +50,48 @@ document.querySelectorAll('.filter button').forEach(function (btn) {
       li.hidden=!ok; if(ok) n++;
     });
     boxes.forEach(function(b){b.parentElement.classList.toggle('active',b.checked);});
-    document.getElementById('proj-count').textContent=n+' of '+items.length+' projects shown';
+    document.getElementById('paper-count').textContent=n+' of '+items.length+' papers shown';
   }
   cats.forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('active');apply();});});
   boxes.forEach(function(b){b.addEventListener('change',apply);});
   document.getElementById('clear-filters').addEventListener('click',function(){cats.forEach(function(c){c.classList.remove('active');});boxes.forEach(function(b){b.checked=false;});apply();});
   apply();
+})();
+
+/* Research page: Projects / Published Papers tabs. Without scripts, both sections and all project details show. */
+(function(){
+  var tabs=Array.from(document.querySelectorAll('.rtabs [role=tab]')); if(!tabs.length) return;
+  function show(id){
+    tabs.forEach(function(t){
+      var on=t.getAttribute('aria-controls')===id;
+      t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+  }
+  var cards=Array.from(document.querySelectorAll('.pcard'));
+  function open(card){
+    cards.forEach(function(c){
+      var on=c===card;
+      c.setAttribute('aria-expanded',on);
+      document.getElementById(c.getAttribute('aria-controls')).hidden=!on;
+    });
+  }
+  cards.forEach(function(c){c.addEventListener('click',function(){
+    var was=c.getAttribute('aria-expanded')==='true'; open(was?null:c);
+    if(!was) document.getElementById(c.getAttribute('aria-controls')).scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });});
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(e){e.preventDefault(); show(t.getAttribute('aria-controls')); history.replaceState(null,'',t.getAttribute('href'));});
+    t.addEventListener('keydown',function(e){
+      if(e.key===' '){e.preventDefault(); t.click();}
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+1)%tabs.length]; n.focus(); n.click();}
+    });
+  });
+  /* research.html#papers opens the papers; research.html#<project id> opens that project. */
+  function route(){
+    var id=location.hash.slice(1), card=cards.find(function(c){return c.getAttribute('aria-controls')===id;});
+    show(id==='papers'?'papers':'current-projects'); open(card||null);
+    if(card) card.scrollIntoView({block:'center'});
+  }
+  addEventListener('hashchange',route); route();
 })();
