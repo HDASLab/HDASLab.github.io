@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home | Hritom Das</title>
 <meta name="description" content="Hritom Das, Assistant Professor of Electrical and Computer Engineering at Oklahoma State University. Neuromorphic computing, emerging memory, low-power circuits, hardware privacy and security.">
-<link rel="stylesheet" href="style.css?v=63">
+<link rel="stylesheet" href="style.css?v=64">
 </head>
 <body>
 
 <header>
   <div class="nav-inner">
-    <a class="brand" href="index.html"><span class="mark">DAS</span><span>Hritom Das<small>Oklahoma State University</small></span></a>
+    <a class="brand" href="index.html"><span class="mark">DAS</span></a>
     <nav><ul>
       <li><a href="index.html" class="active">Home</a></li>
       <li><a href="research.html">Research</a></li>
@@ -46,8 +46,9 @@
     <iframe id="campus-video" title="Oklahoma State University, Stillwater campus video" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     <style>
       body{overflow-x:clip} .hero{border-bottom:0}
-      #campus{width:100vw;margin-left:calc(50% - 50vw);padding:0;border:0}
-      #campus iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+      /* A strip half the video's height, cropped evenly top and bottom; phones keep more of the picture. */
+      #campus{position:relative;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);padding:0;border:0;aspect-ratio:32/9;min-height:min(200px,56.25vw)}
+      #campus iframe{position:absolute;top:50%;left:0;transform:translateY(-50%);width:100%;aspect-ratio:16/9;border:0;background:#000}
       #campus iframe.auto{pointer-events:none}
     </style>
     <script>
@@ -103,6 +104,6 @@
     </ul>
   </div>
 </footer>
-<script src="site.js?v=3"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>
