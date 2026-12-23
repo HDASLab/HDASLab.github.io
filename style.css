@@ -42,7 +42,7 @@ section{padding:2.25rem 0;border-bottom:1px solid var(--rule)} section:last-of-t
 .pub-year{margin-top:1.4rem;color:var(--accent);font-size:1.05rem;border-bottom:1px solid var(--rule);padding-bottom:.2rem}
 ol.pubs{padding-left:1.4em} ol.pubs li{margin-bottom:.8em} ol.pubs li[hidden]{display:none}
 .authors{font-size:.93rem} .venue{font-size:.9rem;color:#000} .pub-year{color:#00008b}
-.tag{font-size:.72rem;color:var(--muted);border:1px solid var(--rule);border-radius:3px;padding:0 .35em;vertical-align:middle}
+.tag{font-size:.72rem;color:var(--muted);border:1px solid var(--rule);border-radius:3px;padding:0 .35em;vertical-align:middle} .authors,.venue,.tag{font-size:16px}
 .more{display:inline-block;margin-top:.75rem;padding:.5rem 1.1rem;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-weight:600;background:none;cursor:pointer}
 .more:hover{background:var(--accent);color:#fff}
 footer{background:var(--bg-soft);border-top:1px solid var(--rule)}
