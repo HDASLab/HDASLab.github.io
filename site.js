@@ -13,36 +13,53 @@ var LOGO2='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABpAAAABeCAMAAAATz6cNAAA
   y.parentElement.append(' · Last updated '+m.toLocaleDateString('en-US',{timeZone:tz,year:'numeric',month:'long',day:'numeric'}));
 })();
 (function(){
-  // Moving notice. The Home page shows a welcome, the Research page its topics, and the Team page shows the full-capacity message in red. Other pages show the collaboration welcome plus the three newest items from news.html, leaving out items with dollar amounts.
+  // Moving notice, one per page. To change a page's fixed text, edit NOTES. Pages without an entry are handled at the end:
+  // Publications, News and Awards show their newest entries, and any other page shows the collaboration welcome and latest news.
+  var NOTES={
+    index:'Welcome to DAS Lab. We are designing cutting-edge circuits and systems for next-generation intelligence.',
+    research:'Our research covers neuromorphic computing, in-memory computing with memristors, and low-power memory for video, AR/VR and AI. We also design hardware that protects privacy and security.',
+    gallery:'See our work in pictures and video: chip layouts designed in our lab and demonstrations of our research. New layouts are coming soon.',
+    team:'Our lab is currently at full capacity, and no funded positions are open at this time. We kindly request that you refrain from emailing us regarding funded positions. Thank you for your interest in the DAS Lab.',
+    collaborators:'We work with researchers across universities and industry. New collaborations are always welcome.',
+    teaching:'Our courses take students from digital logic to full-custom chip design.',
+    contact:"Interested in working together on research? We'd love to hear from you."
+  };
   var h=document.querySelector('header'); if(!h||document.getElementById('site-note')) return;
   var s=document.createElement('style');
   s.textContent='#site-note{background:#eef4ff;border-bottom:1px solid #c7d9f5;overflow:hidden;white-space:nowrap} #site-note .run{display:inline-block;padding:.35rem 0;color:#0b2e6b;font-size:.98rem;animation:notescroll 40s linear infinite} #site-note a{color:#0b2e6b} #site-note a:hover{color:#1f95ff} #site-note .dot{margin:0 1.1rem;color:#1f95ff} #site-note:hover .run,#site-note:focus-within .run{animation-play-state:paused} @keyframes notescroll{from{transform:translateX(100vw)}to{transform:translateX(-100%)}} #site-note.full{background:#fdf2f2;border-color:#f3c4c4} #site-note.full .run{color:#b42318;font-style:italic} @media print{#site-note{display:none}} @media (prefers-reduced-motion:reduce){#site-note{white-space:normal;text-align:center} #site-note .run{animation:none;padding:.35rem 1rem}}';
   document.head.appendChild(s);
   var d=document.createElement('div'), run=document.createElement('span'); d.id='site-note'; d.setAttribute('role','note'); run.className='run'; d.appendChild(run);
   function add(text,href){
-    if(run.children.length){var dot=document.createElement('span'); dot.className='dot'; dot.textContent='•'; run.append(' ',dot,' ');}
-    var a=document.createElement('a'); a.href=href; a.textContent=text; run.appendChild(a);
+    if(run.querySelector('.entry')){var dot=document.createElement('span'); dot.className='dot'; dot.textContent='•'; run.append(' ',dot,' ');}
+    var a=document.createElement(href?'a':'span'); if(href) a.href=href; a.className='entry'; a.textContent=text; run.appendChild(a);
   }
   function start(){h.insertAdjacentElement('afterend',d); run.style.animationDuration=Math.round((innerWidth+run.offsetWidth)/75)+'s';}
-  if(/\/(index(\.html)?)?$/.test(location.pathname)){
-    run.textContent='Welcome to DAS Lab. We are designing cutting-edge circuits and systems for next-generation intelligence.';
+  function label(text){var b=document.createElement('strong'); b.textContent=text; run.append(b,' ');}
+  // Newest dated entries of a list, leaving out any with a dollar amount.
+  function newest(root,id,n){
+    function when(x){return x.querySelector('time').getAttribute('datetime');}
+    return Array.from(root.querySelectorAll('#'+id+' li')).filter(function(x){return x.textContent.indexOf('$')<0;})
+      .sort(function(a,b){return when(b).localeCompare(when(a));}).slice(0,n);
+  }
+  function dated(items,href){items.forEach(function(x){add(x.querySelector('time').textContent+': '+x.querySelector('span').textContent,href);});}
+  var page=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'');
+  if(NOTES[page]){
+    if(page==='team') d.className='full';
+    run.textContent=NOTES[page]; start(); return;
+  }
+  if(page==='publications'){
+    label('Recent papers:');
+    Array.from(document.querySelectorAll('#publist li')).slice(0,2).forEach(function(x){
+      var t=x.querySelector('a'), y=x.parentElement.previousElementSibling.textContent;
+      add(t.textContent+', '+x.querySelector('.venue').textContent.replace(/, pp\..*$/,'')+', '+y,t.href);
+    });
     start(); return;
   }
-  if(/\/research(\.html)?$/.test(location.pathname)){
-    run.textContent='Our research covers neuromorphic computing, in-memory computing with memristors, and low-power memory for video, AR/VR and AI. We also design hardware that protects privacy and security.';
-    start(); return;
-  }
-  if(/\/team(\.html)?$/.test(location.pathname)){
-    d.className='full';
-    run.textContent='Our lab is currently at full capacity, and no positions are open at this time. We kindly request that you refrain from emailing us regarding open positions. Thank you for your interest in the DAS Lab.';
-    start(); return;
-  }
+  if(page==='news'){label('Latest news:'); dated(newest(document,'news-list',3)); start(); return;}
+  if(page==='awards'){label('Recent awards:'); dated(newest(document,'awards-list',2)); start(); return;}
   add('Research collaborations are always welcome.','collaborators.html');
   fetch('news.html').then(function(r){if(!r.ok) throw 0; return r.text();}).then(function(t){
-    var li=Array.from(new DOMParser().parseFromString(t,'text/html').querySelectorAll('#news-list li'));
-    function when(x){return x.querySelector('time').getAttribute('datetime');}
-    li.filter(function(x){return x.textContent.indexOf('$')<0;}).sort(function(a,b){return when(b).localeCompare(when(a));}).slice(0,3)
-      .forEach(function(x){add(x.querySelector('time').textContent+': '+x.querySelector('span').textContent,'news.html');});
+    dated(newest(new DOMParser().parseFromString(t,'text/html'),'news-list',3),'news.html');
   }).catch(function(){}).then(start);
 })();
 document.querySelectorAll('.sort button').forEach(function (btn) {
