@@ -13,7 +13,7 @@ var LOGO2='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABpAAAABeCAMAAAATz6cNAAA
   y.parentElement.append(' · Last updated '+m.toLocaleDateString('en-US',{timeZone:tz,year:'numeric',month:'long',day:'numeric'}));
 })();
 (function(){
-  // Moving notice. The Team page shows the full-capacity message in red. Other pages show the collaboration welcome plus the three newest items from news.html, leaving out items with dollar amounts.
+  // Moving notice. The Home page shows a welcome, and the Team page shows the full-capacity message in red. Other pages show the collaboration welcome plus the three newest items from news.html, leaving out items with dollar amounts.
   var h=document.querySelector('header'); if(!h||document.getElementById('site-note')) return;
   var s=document.createElement('style');
   s.textContent='#site-note{background:#eef4ff;border-bottom:1px solid #c7d9f5;overflow:hidden;white-space:nowrap} #site-note .run{display:inline-block;padding:.35rem 0;color:#0b2e6b;font-size:.98rem;animation:notescroll 40s linear infinite} #site-note a{color:#0b2e6b} #site-note a:hover{color:#1f95ff} #site-note .dot{margin:0 1.1rem;color:#1f95ff} #site-note:hover .run,#site-note:focus-within .run{animation-play-state:paused} @keyframes notescroll{from{transform:translateX(100vw)}to{transform:translateX(-100%)}} #site-note.full{background:#fdf2f2;border-color:#f3c4c4} #site-note.full .run{color:#b42318;font-style:italic} @media print{#site-note{display:none}} @media (prefers-reduced-motion:reduce){#site-note{white-space:normal;text-align:center} #site-note .run{animation:none;padding:.35rem 1rem}}';
@@ -24,6 +24,10 @@ var LOGO2='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABpAAAABeCAMAAAATz6cNAAA
     var a=document.createElement('a'); a.href=href; a.textContent=text; run.appendChild(a);
   }
   function start(){h.insertAdjacentElement('afterend',d); run.style.animationDuration=Math.round((innerWidth+run.offsetWidth)/75)+'s';}
+  if(/\/(index(\.html)?)?$/.test(location.pathname)){
+    run.textContent='Welcome to DAS Lab. We are designing cutting-edge circuits and systems for next-generation intelligence.';
+    start(); return;
+  }
   if(/\/team(\.html)?$/.test(location.pathname)){
     d.className='full';
     run.textContent='Our lab is currently at full capacity, and no positions are open at this time. We kindly request that you refrain from emailing us regarding open positions. Thank you for your interest in the DAS Lab.';
