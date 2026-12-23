@@ -33,3 +33,23 @@ document.querySelectorAll('.filter button').forEach(function (btn) {
     btn.classList.add('active');
   });
 });
+(function(){
+  var list=document.getElementById('projects'); if(!list) return;
+  var cats=document.querySelectorAll('.cat'), boxes=document.querySelectorAll('.chk input'), items=list.querySelectorAll('.proj');
+  function sel(id){return Array.from(document.querySelectorAll('#'+id+' input:checked')).map(function(b){return b.value;});}
+  function apply(){
+    var cat=Array.from(cats).filter(function(c){return c.classList.contains('active');}).map(function(c){return c.dataset.cat;});
+    var t=sel('topics'), k=sel('techniques'), n=0;
+    items.forEach(function(li){
+      var tags=li.dataset.tags.split(' ');
+      var ok=(!cat.length||cat.indexOf(li.dataset.cat)>=0)&&(!t.length||t.some(function(x){return tags.indexOf(x)>=0;}))&&(!k.length||k.some(function(x){return tags.indexOf(x)>=0;}));
+      li.hidden=!ok; if(ok) n++;
+    });
+    boxes.forEach(function(b){b.parentElement.classList.toggle('active',b.checked);});
+    document.getElementById('proj-count').textContent=n+' of '+items.length+' projects shown';
+  }
+  cats.forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('active');apply();});});
+  boxes.forEach(function(b){b.addEventListener('change',apply);});
+  document.getElementById('clear-filters').addEventListener('click',function(){cats.forEach(function(c){c.classList.remove('active');});boxes.forEach(function(b){b.checked=false;});apply();});
+  apply();
+})();
