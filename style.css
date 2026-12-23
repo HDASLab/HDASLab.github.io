@@ -78,13 +78,3 @@ nav a{color:var(--text)} nav a:hover,nav a.active{color:#00008b}
 ol.pubs li,main.cv ol li{transition:transform .15s ease,background-color .15s ease,box-shadow .15s ease;transform-origin:left center;border-radius:6px;padding:.3rem .5rem}
 ol.pubs li:hover,main.cv ol li:hover{transform:scale(1.02);background:#eef3ff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .theme .links a{display:inline-block;transition:transform .15s ease} .theme .links a:hover{transform:scale(1.06)}
-/* Home page: About section */
-#about h3{margin:1.4rem 0 .7rem}
-.about-focus{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1rem}
-.about-focus .card{margin:0} .about-focus h4{margin:0 0 .35rem;font-size:1.1rem;line-height:1.25} .about-focus p{margin:0;font-size:1rem;line-height:1.45}
-.about-bg{display:grid;grid-template-columns:1fr 1fr;gap:0 2.5rem}
-.about-bg ul{list-style:none;margin:0;padding:0}
-.about-bg li{display:grid;grid-template-columns:7rem 1fr;gap:.75rem;margin:0;padding:.65rem 0;border-top:1px solid var(--rule);font-size:1rem;line-height:1.45}
-.about-bg .when{white-space:nowrap}
-.about-bg>div+div li{grid-template-columns:3rem 1fr}
-@media (max-width:760px){.about-focus,.about-bg{grid-template-columns:1fr} .about-bg>div+div li{grid-template-columns:7rem 1fr}}
