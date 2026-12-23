@@ -73,3 +73,7 @@ body{font-size:18px}
 a{color:#00008b} a:hover{color:#0000cd}
 nav a{color:var(--text)} nav a:hover,nav a.active{color:#00008b}
 .social a,.theme .links a{color:#00008b}
+/* Publication hover highlight */
+ol.pubs li,main.cv ol li{transition:transform .15s ease,background-color .15s ease,box-shadow .15s ease;transform-origin:left center;border-radius:6px;padding:.3rem .5rem}
+ol.pubs li:hover,main.cv ol li:hover{transform:scale(1.02);background:#eef3ff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.theme .links a{display:inline-block;transition:transform .15s ease} .theme .links a:hover{transform:scale(1.06)}
