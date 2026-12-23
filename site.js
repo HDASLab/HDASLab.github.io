@@ -57,7 +57,7 @@ var LOGO2='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABpAAAABeCAMAAAATz6cNAAA
   if(page==='teaching'){
     // Follows the date in Oklahoma. Semesters count as Spring January-May and Fall August-December;
     // the coming semester joins in May and December, and shows alone in June and July.
-    var FALL='ECEN 4303/5080 Digital Integrated Circuit Design', SPRING='ECEN 2233 Digital Logic Design and ECEN 5263 VLSI Digital Systems Design';
+    var FALL='ECEN 4303/5080 Digital Integrated Circuit Design', SPRING='ECEN 2233 Fundamentals of Digital Logic Design and ECEN 5263 VLSI Digital Systems Design';
     var now=new Date().toLocaleDateString('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}), yr=+now.slice(0,4), mo=+now.slice(5,7);
     if(mo<=5) add('Spring '+yr+': '+SPRING);
     if(mo>=5&&mo<=7) add('Coming in Fall '+yr+': '+FALL);
