@@ -42,6 +42,25 @@
     </div>
   </section>
 
+  <section id="campus" aria-label="Oklahoma State University campus">
+    <figure class="campus">
+      <iframe id="campus-video" title="Oklahoma State University, Stillwater campus video" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <figcaption>OSU Stillwater campus. Video: <a href="https://www.youtube.com/watch?v=7_VAuGomTLI">Oklahoma State University</a></figcaption>
+    </figure>
+    <style>
+      .campus{margin:0;background:#fff;border:1px solid var(--rule);border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+      .campus iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+      .campus figcaption{padding:.6rem 1rem;font-size:.95rem}
+    </style>
+    <script>
+      /* Plays muted on a loop; visitors who ask for reduced motion press play themselves. */
+      (function(){
+        var id='7_VAuGomTLI', still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.getElementById('campus-video').src='https://www.youtube-nocookie.com/embed/'+id+'?mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0'+(still?'':'&autoplay=1');
+      })();
+    </script>
+  </section>
+
   <section id="about">
     <h2>About</h2>
     <p>Hritom Das is an Assistant Professor in the School of Electrical and Computer Engineering at Oklahoma State University, where he joined in Fall 2024 and leads the Dynamically Adaptive Systems (DAS) Lab. His group designs computing hardware that adapts at run time: neuromorphic processors with on-chip plasticity, memory that trades accuracy for energy on purpose, and circuits that build privacy into the storage path itself. The work spans emerging memory technologies (RRAM, PCM, memristor crossbar arrays), low-power SRAM and eDRAM, and full-custom chip design in Cadence Virtuoso.</p>
