@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hritom Das | Oklahoma State University</title>
+<meta name="description" content="Hritom Das, Assistant Professor, School of Electrical and Computer Engineering, Oklahoma State University. Neuromorphic computing, emerging memory, low-power circuits, hardware security.">
+<style>
+  :root {
+    --accent: #b8281c;
+    --accent-dark: #8f1d14;
+    --text: #1a1a1a;
+    --muted: #5c5c5c;
+    --rule: #e4e4e4;
+    --bg: #ffffff;
+    --bg-soft: #f7f7f7;
+    --max: 960px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-dark); text-decoration: underline; }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; }
+  h1 { font-size: 2.6rem; font-weight: 700; }
+  h2 { font-size: 1.7rem; font-weight: 700; margin-top: 0; }
+  h3 { font-size: 1.15rem; font-weight: 700; }
+  p { margin: 0 0 1em; }
+  ul { padding-left: 1.2em; margin: 0 0 1em; }
+  li { margin-bottom: 0.35em; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-inner {
+    max-width: var(--max); margin: 0 auto; padding: 0.75rem 1.25rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; color: var(--text); }
+  .brand .mark {
+    display: inline-block; width: 34px; height: 34px; border-radius: 6px;
+    background: var(--accent); color: #fff; font-size: 0.85rem; font-weight: 800;
+    text-align: center; line-height: 34px; letter-spacing: 0.5px;
+  }
+  .brand small { display: block; font-weight: 400; font-size: 0.8rem; color: var(--muted); line-height: 1.1; }
+  nav ul { list-style: none; display: flex; gap: 1.1rem; margin: 0; padding: 0; flex-wrap: wrap; }
+  nav a { color: var(--text); font-size: 0.95rem; }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+
+  /* Layout */
+  main { max-width: var(--max); margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  section { padding: 2.25rem 0; border-bottom: 1px solid var(--rule); }
+  section:last-of-type { border-bottom: 0; }
+
+  /* Hero */
+  .hero { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; padding-top: 0; }
+  .hero img {
+    width: 220px; height: 220px; object-fit: cover; border-radius: 8px;
+    background: var(--bg-soft);
+  }
+  .hero .title { font-size: 1.5rem; font-weight: 500; color: var(--muted); margin-bottom: 0.4rem; }
+  .hero .meta { color: var(--muted); font-size: 0.95rem; }
+
+  /* Social row */
+  .social { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; margin-top: 0.75rem; }
+  .social a { font-weight: 600; }
+
+  /* Recent work grouping */
+  .theme { margin-bottom: 1rem; }
+  .theme strong { display: block; margin-bottom: 0.2rem; }
+  .theme .links a { margin-right: 0.9rem; }
+
+  /* Cards */
+  .card {
+    background: var(--bg-soft); border: 1px solid var(--rule); border-radius: 8px;
+    padding: 1.1rem 1.3rem; margin-bottom: 1rem;
+  }
+  .card h3 { margin-bottom: 0.3rem; }
+  .card .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.4rem; }
+
+  /* Research grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+  .grid .item img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 6px; background: var(--bg-soft); }
+  .grid .item h3 { margin-top: 0.6rem; }
+
+  /* Dated lists (awards, news) */
+  .dated { list-style: none; padding: 0; }
+  .dated li { display: grid; grid-template-columns: 110px 1fr; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px dashed var(--rule); }
+  .dated time { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+  .sort { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.75rem; }
+  .sort button {
+    background: none; border: 1px solid var(--rule); border-radius: 4px; padding: 0.2rem 0.6rem;
+    font-size: 0.85rem; cursor: pointer; color: var(--text);
+  }
+  .sort button.active { border-color: var(--accent); color: var(--accent); }
+  .more {
+    display: inline-block; margin-top: 0.75rem; padding: 0.5rem 1.1rem;
+    border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); font-weight: 600; background: none; cursor: pointer;
+  }
+  .more:hover { background: var(--accent); color: #fff; }
+
+  /* Footer */
+  footer { background: var(--bg-soft); border-top: 1px solid var(--rule); }
+  .foot-inner {
+    max-width: var(--max); margin: 0 auto; padding: 2rem 1.25rem;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.9rem; color: var(--muted);
+  }
+  .foot-inner ul { list-style: none; display: flex; gap: 1.2rem; margin: 0; padding: 0; flex-wrap: wrap; }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 2rem; }
+    .hero img { width: 160px; height: 160px; }
+    .dated li { grid-template-columns: 1fr; gap: 0.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="mark">DAS</span>
+      <span>Hritom Das<small>Oklahoma State University</small></span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#recent">Recent Work</a></li>
+        <li><a href="#interests">Research Interests</a></li>
+        <li><a href="#teaching">Teaching</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#awards">Awards</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="https://sites.google.com/view/daslab-osu">DAS Lab</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <img src="images/hritom-das.jpg" alt="Portrait of Hritom Das">
+    <div>
+      <h1>Hritom Das</h1>
+      <div class="title">Assistant Professor, School of Electrical and Computer Engineering</div>
+      <div class="meta">Oklahoma State University, Stillwater, OK<br>
+        ES 265 · <a href="mailto:hritom.das@okstate.edu">hritom.das@okstate.edu</a> · 405-744-5252</div>
+      <div class="social">
+        <a href="https://scholar.google.com/citations?user=EP6x7-8AAAAJ">Google Scholar</a>
+        <a href="https://sites.google.com/view/daslab-osu">DAS Lab</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub</a>
+        <a href="#">CV (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About</h2>
+    <p>[Short bio: current position, when you joined OSU, the DAS Lab, and the one-sentence version of what the group does.]</p>
+    <p>[Prior positions: postdoc at University of Tennessee, Knoxville (TENNLab); postdoc and adjunct faculty at University of South Alabama; Ph.D. North Dakota State University, 2020; M.Sc. Kyungpook National University, 2015; B.Sc. American International University-Bangladesh, 2012.]</p>
+    <p>IEEE Senior Member. Associate Editor, IEEE Open Journal of Circuits and Systems.</p>
+  </section>
+
+  <!-- Recent work, grouped by theme -->
+  <section id="recent">
+    <h2>Recent Work</h2>
+    <div class="theme">
+      <strong>On-chip learning and plasticity</strong>
+      <div class="links"><a href="#">[Project]</a> <a href="#">[Project]</a> <a href="#">[Project]</a></div>
+    </div>
+    <div class="theme">
+      <strong>Emerging memory for AI (SRAM, eDRAM, RRAM, crossbar arrays)</strong>
+      <div class="links"><a href="#">[Project]</a> <a href="#">[Project]</a></div>
+    </div>
+    <div class="theme">
+      <strong>Hardware-level privacy and security</strong>
+      <div class="links"><a href="#">[Project]</a> <a href="#">[Project]</a></div>
+    </div>
+    <div class="theme">
+      <strong>Design automation and agentic toolchains</strong>
+      <div class="links"><a href="#">[Project]</a> <a href="#">[Project]</a></div>
+    </div>
+  </section>
+
+  <!-- Research interests -->
+  <section id="interests">
+    <h2>Research Interests</h2>
+    <ul>
+      <li><strong>Neuromorphic computing</strong>: [one line, then project links]</li>
+      <li><strong>Emerging memory technologies</strong>: RRAM, PCM, memristor crossbar arrays. [project links]</li>
+      <li><strong>Hardware-level privacy and security</strong>: [one line, then project links]</li>
+      <li><strong>Low-power circuits and chip design</strong>: Cadence Virtuoso based design and tapeout. [project links]</li>
+    </ul>
+  </section>
+
+  <!-- Teaching -->
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <div class="card">
+      <h3>ECEN 4303/5080: Digital Integrated Circuit Design</h3>
+      <div class="sub">[Term] · [Days and time] · [Room]</div>
+      <p>[One or two lines on the course. Link to syllabus or lecture material.]</p>
+    </div>
+    <div class="card">
+      <h3>ECEN 2233: Digital Logic Design</h3>
+      <div class="sub">[Term] · [Days and time] · [Room]</div>
+      <p>[One or two lines on the course.]</p>
+    </div>
+  </section>
+
+  <!-- Research with images -->
+  <section id="research">
+    <h2>Research</h2>
+    <div class="grid">
+      <div class="item">
+        <img src="images/topic-1.jpg" alt="">
+        <h3>[Topic 1]</h3>
+        <p>[Two-sentence blurb.]</p>
+      </div>
+      <div class="item">
+        <img src="images/topic-2.jpg" alt="">
+        <h3>[Topic 2]</h3>
+        <p>[Two-sentence blurb.]</p>
+      </div>
+      <div class="item">
+        <img src="images/topic-3.jpg" alt="">
+        <h3>[Topic 3]</h3>
+        <p>[Two-sentence blurb.]</p>
+      </div>
+    </div>
+    <h3 style="margin-top:1.5rem">Open-Source Projects</h3>
+    <ul>
+      <li><a href="#">[Repository name]</a>: [one line]</li>
+      <li><a href="#">[Repository name]</a>: [one line]</li>
+    </ul>
+  </section>
+
+  <!-- Awards -->
+  <section id="awards">
+    <h2>Honors and Awards</h2>
+    <div class="sort">Sort:
+      <button class="active" data-sort="newest" data-target="awards-list">Newest</button>
+      <button data-sort="oldest" data-target="awards-list">Oldest</button>
+    </div>
+    <ul class="dated" id="awards-list">
+      <li><time datetime="2026">2026</time><span>Best Paper Award, DCAS 2026</span></li>
+      <li><time datetime="2026">2026</time><span>Best Poster Award, GLSVLSI 2026</span></li>
+      <li><time datetime="2025">[Year]</time><span>[Award]</span></li>
+    </ul>
+  </section>
+
+  <!-- News -->
+  <section id="news">
+    <h2>News</h2>
+    <div class="sort">Sort:
+      <button class="active" data-sort="newest" data-target="news-list">Newest</button>
+      <button data-sort="oldest" data-target="news-list">Oldest</button>
+    </div>
+    <ul class="dated" id="news-list">
+      <li><time datetime="2026-12-01">Dec 2026</time><span>[News item]</span></li>
+      <li><time datetime="2026-11-01">Nov 2026</time><span>[News item]</span></li>
+      <li><time datetime="2026-10-01">Oct 2026</time><span>[News item]</span></li>
+      <li hidden><time datetime="2026-09-01">Sep 2026</time><span>[News item]</span></li>
+      <li hidden><time datetime="2026-08-01">Aug 2026</time><span>[News item]</span></li>
+    </ul>
+    <button class="more" id="load-more">Load More</button>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div>© <span id="year"></span> Hritom Das · Oklahoma State University</div>
+    <ul>
+      <li><a href="https://sites.google.com/view/daslab-osu">DAS Lab</a></li>
+      <li><a href="https://scholar.google.com/citations?user=EP6x7-8AAAAJ">Google Scholar</a></li>
+      <li><a href="mailto:hritom.das@okstate.edu">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Newest / oldest toggles for dated lists
+  document.querySelectorAll('.sort button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var list = document.getElementById(btn.dataset.target);
+      var items = Array.from(list.children);
+      items.sort(function (a, b) {
+        var da = a.querySelector('time').getAttribute('datetime');
+        var db = b.querySelector('time').getAttribute('datetime');
+        return btn.dataset.sort === 'newest' ? db.localeCompare(da) : da.localeCompare(db);
+      });
+      items.forEach(function (li) { list.appendChild(li); });
+      btn.parentElement.querySelectorAll('button').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+
+  // Load More reveals hidden news items
+  var more = document.getElementById('load-more');
+  more.addEventListener('click', function () {
+    var hidden = document.querySelectorAll('#news-list li[hidden]');
+    Array.from(hidden).slice(0, 5).forEach(function (li) { li.hidden = false; });
+    if (document.querySelectorAll('#news-list li[hidden]').length === 0) more.hidden = true;
+  });
+</script>
+</body>
+</html>
