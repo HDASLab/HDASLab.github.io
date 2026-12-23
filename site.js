@@ -84,3 +84,11 @@ document.querySelectorAll('.filter button').forEach(function (btn) {
   document.getElementById('clear-filters').addEventListener('click',function(){cats.forEach(function(c){c.classList.remove('active');});boxes.forEach(function(b){b.checked=false;});apply();});
   apply();
 })();
+
+// Links to other sites and to files (PDF, slides, ...) open in a new tab; site pages, email and phone links do not.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a || !/^https?:$/.test(a.protocol)) return;
+  var file = /\.(pdf|docx?|pptx?|xlsx?|zip|tex|bib)$/i.test(a.pathname);
+  if (a.host !== location.host || file) { a.target = '_blank'; a.relList.add('noopener'); }
+}, true);
