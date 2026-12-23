@@ -1,3 +1,6 @@
+var NAV=[['index.html','Home'],['research.html','Research'],['publications.html','Publications'],['people.html','People'],['teaching.html','Teaching'],['awards.html','Awards'],['news.html','News'],['contact.html','Contact']];
+(function(){var ul=document.querySelector('header nav ul'); if(!ul) return; var here=(location.pathname.split('/').pop()||'index.html');
+ul.innerHTML=NAV.map(function(n){return '<li><a href="'+n[0]+'"'+(n[0]===here?' class="active"':'')+'>'+n[1]+'</a></li>';}).join('');})();
 document.getElementById('year').textContent = new Date().getFullYear();
 document.querySelectorAll('.sort button').forEach(function (btn) {
   btn.addEventListener('click', function () {
