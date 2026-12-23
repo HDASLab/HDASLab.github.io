@@ -85,7 +85,14 @@ document.querySelectorAll('.filter button').forEach(function (btn) {
   apply();
 })();
 
-<<<<<<< HEAD
+// Links to other sites and to files (PDF, slides, ...) open in a new tab; site pages, email and phone links do not.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a || !/^https?:$/.test(a.protocol)) return;
+  var file = /\.(pdf|docx?|pptx?|xlsx?|zip|tex|bib)$/i.test(a.pathname);
+  if (a.host !== location.host || file) { a.target = '_blank'; a.relList.add('noopener'); }
+}, true);
+
 /* Research page: Projects / Published Papers tabs. Without scripts, both sections and all project details show. */
 (function(){
   var tabs=Array.from(document.querySelectorAll('.rtabs [role=tab]')); if(!tabs.length) return;
@@ -123,12 +130,3 @@ document.querySelectorAll('.filter button').forEach(function (btn) {
   }
   addEventListener('hashchange',route); route();
 })();
-=======
-// Links to other sites and to files (PDF, slides, ...) open in a new tab; site pages, email and phone links do not.
-document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('a[href]');
-  if (!a || !/^https?:$/.test(a.protocol)) return;
-  var file = /\.(pdf|docx?|pptx?|xlsx?|zip|tex|bib)$/i.test(a.pathname);
-  if (a.host !== location.host || file) { a.target = '_blank'; a.relList.add('noopener'); }
-}, true);
->>>>>>> fa3b4edb3b782ef2812e1017912947a6314d3f08
