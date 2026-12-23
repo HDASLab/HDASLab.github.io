@@ -31,17 +31,17 @@
   <section id="academic">
     <h2>Academic</h2>
     <div class="collab">
-      <!-- To add a collaborator: copy one div, set the name, link, and affiliation. -->
-      <div class="collab-item"><a href="https://eng.ua.edu/eng-directory/dr-na-gong/"><strong>Dr. Na Gong</strong></a><br>University of Alabama</div>
-      <div class="collab-item"><a href="https://www.ou.edu/coe/ece/people/faculty/mike-banad"><strong>Dr. Mike Banad</strong></a><br>University of Oklahoma</div>
-      <div class="collab-item"><a href="https://engineering.purdue.edu/ECE/People/ptProfile?resource_id=308322"><strong>Dr. Takashi Tanaka</strong></a><br>Purdue University</div>
-      <div class="collab-item"><a href="https://ceat.okstate.edu/iem/people/deep-faculty-profile.html"><strong>Dr. Akash Deep</strong></a><br>Oklahoma State University</div>
-      <div class="collab-item"><a href="https://scholar.google.com/citations?user=8Jd1aUEAAAAJ"><strong>Dr. Saeed Vahidian</strong></a><br>Oklahoma State University</div>
-      <div class="collab-item"><a href="https://engineering.unl.edu/ece/person/james-stine/"><strong>Dr. James Stine</strong></a><br>University of Nebraska-Lincoln</div>
-      <div class="collab-item"><a href="https://eecs.utk.edu/people/garrett-rose"><strong>Dr. Garrett Rose</strong></a><br>University of Tennessee, Knoxville</div>
-      <div class="collab-item"><a href="https://eecs.utk.edu/people/sai-swaminathan/"><strong>Dr. Sai Swaminathan</strong></a><br>University of Tennessee, Knoxville</div>
-      <div class="collab-item"><a href="https://www.eecs.psu.edu/departments/directory-detail-g.aspx?q=szg212"><strong>Dr. Swaroop Ghosh</strong></a><br>Penn State University</div>
-      <div class="collab-item"><a href="https://www.albany.edu/nanoscale-science-engineering/faculty/nathaniel-cady"><strong>Dr. Nathaniel Cady</strong></a><br>University at Albany</div>
+      <!-- To add a collaborator: copy one div, set the photo, name, link, affiliation, and joint research line. -->
+      <div class="collab-item"><img src="images/collaborators/gong.jpg" alt="Dr. Na Gong" width="130" height="130"><a href="https://eng.ua.edu/eng-directory/dr-na-gong/"><strong>Dr. Na Gong</strong></a><br>University of Alabama<p>Low-power memory design, AR/VR, and data privacy</p></div>
+      <div class="collab-item"><img src="images/collaborators/banad.jpg" alt="Dr. Mike Banad" width="130" height="130"><a href="https://www.ou.edu/coe/ece/people/faculty/mike-banad"><strong>Dr. Mike Banad</strong></a><br>University of Oklahoma</div>
+      <div class="collab-item"><img src="images/collaborators/tanaka.jpg" alt="Dr. Takashi Tanaka" width="130" height="130"><a href="https://engineering.purdue.edu/ECE/People/ptProfile?resource_id=308322"><strong>Dr. Takashi Tanaka</strong></a><br>Purdue University</div>
+      <div class="collab-item"><img src="images/collaborators/deep.jpg" alt="Dr. Akash Deep" width="130" height="130"><a href="https://ceat.okstate.edu/iem/people/deep-faculty-profile.html"><strong>Dr. Akash Deep</strong></a><br>Oklahoma State University</div>
+      <div class="collab-item"><img src="images/collaborators/vahidian.jpg" alt="Dr. Saeed Vahidian" width="130" height="130"><a href="https://scholar.google.com/citations?user=8Jd1aUEAAAAJ"><strong>Dr. Saeed Vahidian</strong></a><br>Oklahoma State University</div>
+      <div class="collab-item"><img src="images/collaborators/stine.jpg" alt="Dr. James Stine" width="130" height="130"><a href="https://engineering.unl.edu/ece/person/james-stine/"><strong>Dr. James Stine</strong></a><br>University of Nebraska-Lincoln<p>Low-power memory for 360° video</p></div>
+      <div class="collab-item"><img src="images/collaborators/rose.jpg" alt="Dr. Garrett Rose" width="130" height="130"><a href="https://eecs.utk.edu/people/garrett-rose"><strong>Dr. Garrett Rose</strong></a><br>University of Tennessee, Knoxville<p>Memristive neuromorphic processors and spiking neural networks</p></div>
+      <div class="collab-item"><img src="images/collaborators/swaminathan.jpg" alt="Dr. Sai Swaminathan" width="130" height="130"><a href="https://eecs.utk.edu/people/sai-swaminathan/"><strong>Dr. Sai Swaminathan</strong></a><br>University of Tennessee, Knoxville<p>Batteryless sensing with neuromorphic computing</p></div>
+      <div class="collab-item"><img src="images/collaborators/ghosh.jpg" alt="Dr. Swaroop Ghosh" width="130" height="130"><a href="https://www.eecs.psu.edu/departments/directory-detail-g.aspx?q=szg212"><strong>Dr. Swaroop Ghosh</strong></a><br>Penn State University</div>
+      <div class="collab-item"><img src="images/collaborators/cady.jpg" alt="Dr. Nathaniel Cady" width="130" height="130"><a href="https://www.albany.edu/nanoscale-science-engineering/faculty/nathaniel-cady"><strong>Dr. Nathaniel Cady</strong></a><br>University at Albany<p>HfO<sub>2</sub> memristive synapses for neuromorphic hardware</p></div>
     </div>
   </section>
   <section id="industry">
@@ -60,6 +60,9 @@
     .collab{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:1rem}
     .collab-item{background:var(--bg-soft);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.2rem;font-size:.95rem;transition:transform .2s,box-shadow .2s}
     .collab-item:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+    .collab-item img{width:130px;height:130px;object-fit:cover;border-radius:50%;display:block;margin-bottom:.6rem}
+    .collab-item p{margin:.4rem 0 0;font-size:.93rem;line-height:1.4}
+    .collab-item sub{line-height:0}
     .collab-ph{border-style:dashed;color:#000}
   </style>
 </main>
