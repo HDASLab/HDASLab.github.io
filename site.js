@@ -21,7 +21,6 @@ var LOGO2='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABpAAAABeCAMAAAATz6cNAAA
     gallery:'See our work in pictures and video: chip layouts designed in our lab and demonstrations of our research. New layouts are coming soon.',
     team:'Our lab is currently at full capacity, and no funded positions are open at this time. We kindly request that you refrain from emailing us regarding funded positions. Thank you for your interest in the DAS Lab.',
     collaborators:'We work with researchers across universities and industry. New collaborations are always welcome.',
-    teaching:'Our courses take students from digital logic to full-custom chip design.',
     contact:"Interested in working together on research? We'd love to hear from you."
   };
   var h=document.querySelector('header'); if(!h||document.getElementById('site-note')) return;
@@ -53,6 +52,19 @@ var LOGO2='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABpAAAABeCAMAAAATz6cNAAA
       var t=x.querySelector('a'), y=x.parentElement.previousElementSibling.textContent;
       add(t.textContent+', '+x.querySelector('.venue').textContent.replace(/, pp\..*$/,'')+', '+y,t.href);
     });
+    start(); return;
+  }
+  if(page==='teaching'){
+    // Follows the date in Oklahoma. Semesters count as Spring January-May and Fall August-December;
+    // the coming semester joins in May and December, and shows alone in June and July.
+    var FALL='ECEN 4303/5080 Digital Integrated Circuit Design', SPRING='ECEN 2233 Digital Logic Design and ECEN 5263 VLSI Digital Systems Design';
+    var now=new Date().toLocaleDateString('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}), yr=+now.slice(0,4), mo=+now.slice(5,7);
+    if(mo<=5) add('Spring '+yr+': '+SPRING);
+    if(mo>=5&&mo<=7) add('Coming in Fall '+yr+': '+FALL);
+    if(mo>=8) add('Fall '+yr+': '+FALL);
+    if(mo===12) add('Coming in Spring '+(yr+1)+': '+SPRING);
+    // Schedule list: drop each "Upcoming" tag once its semester's first month arrives.
+    document.querySelectorAll('[data-starts]').forEach(function(t){if(now.slice(0,7)>=t.dataset.starts) t.remove();});
     start(); return;
   }
   if(page==='news'){label('Latest news:'); dated(newest(document,'news-list',3)); start(); return;}
