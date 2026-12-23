@@ -67,3 +67,9 @@ main>section:first-child{padding-top:0}
 .linkbtn{background:none;border:0;color:var(--accent);cursor:pointer;font-size:.9rem;padding:0;margin-left:.5rem}
 .projects{list-style:none;padding:0;margin:0}
 .projects li{padding:.5rem 0;border-bottom:1px dashed var(--rule)} .projects li[hidden]{display:none}
+/* Site-wide typography: Times New Roman, dark blue links */
+body,button,input,select,textarea{font-family:"Times New Roman",Times,serif}
+body{font-size:18px}
+a{color:#00008b} a:hover{color:#0000cd}
+nav a{color:var(--text)} nav a:hover,nav a.active{color:#00008b}
+.social a,.theme .links a{color:#00008b}
