@@ -8,7 +8,7 @@ a{color:var(--accent);text-decoration:none} a:hover{color:var(--accent-dark);tex
 h1,h2,h3{line-height:1.2;margin:0 0 .5em} h1{font-size:2.6rem;font-weight:700}
 h2{font-size:1.7rem;font-weight:700} h3{font-size:1.15rem;font-weight:700}
 p{margin:0 0 1em} ul{padding-left:1.2em;margin:0 0 1em} li{margin-bottom:.35em}
-header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid #b3b3b3} main section{border-bottom-color:#b3b3b3}
 .nav-inner{max-width:var(--max);margin:0 auto;padding:.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
 .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;color:var(--text)}
 .brand .mark{display:inline-block;width:34px;height:34px;border-radius:6px;background:var(--accent);color:#fff;font-size:.85rem;font-weight:800;text-align:center;line-height:34px;letter-spacing:.5px}
