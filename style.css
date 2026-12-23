@@ -2,7 +2,7 @@
   --accent:#1f95ff; --accent-dark:#1272cc; --text:#000; --muted:#000;
   --rule:#e4e4e4; --bg:#fff; --bg-soft:#f7f7f7; --max:960px;
 }
-*{box-sizing:border-box} html{scroll-behavior:smooth}
+*{box-sizing:border-box} html{scroll-behavior:smooth} .person{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease} .person:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 10px 24px rgba(0,0,139,.18);border-color:#00008b}
 body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;color:var(--text);background:var(--bg)}
 a{color:var(--accent);text-decoration:none} a:hover{color:var(--accent-dark);text-decoration:underline}
 h1,h2,h3{line-height:1.2;margin:0 0 .5em} h1{font-size:2.6rem;font-weight:700}
