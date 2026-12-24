@@ -93,37 +93,40 @@ if (more) more.addEventListener('click', function () {
   Array.from(document.querySelectorAll('#news-list li[hidden]')).slice(0, 5).forEach(function (li) { li.hidden = false; });
   if (document.querySelectorAll('#news-list li[hidden]').length === 0) more.hidden = true;
 });
-document.querySelectorAll('.filter button').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var k = btn.dataset.kind;
-    document.querySelectorAll('#publist li').forEach(function (li) { li.hidden = (k !== 'all' && li.dataset.kind !== k); });
-    document.querySelectorAll('#publist .pub-year').forEach(function (h) {
-      var ol = h.nextElementSibling;
-      h.hidden = !Array.from(ol.children).some(function (li) { return !li.hidden; });
+(function () {
+  // Publications page: the category, topic, technique and type filters work together on one list.
+  // Each paper's data-cat and data-tags match the button and checkbox values.
+  var list = document.getElementById('publist'); if (!list) return;
+  var items = Array.from(list.querySelectorAll('li')), kinds = document.querySelectorAll('.filter button');
+  var cats = document.querySelectorAll('.cat'), boxes = document.querySelectorAll('.chk input');
+  function checked(id) { return Array.from(document.querySelectorAll('#' + id + ' input:checked')).map(function (b) { return b.value; }); }
+  function matches(chosen, tags) { return !chosen.length || chosen.some(function (x) { return tags.indexOf(x) >= 0; }); }
+  function apply() {
+    var kind = document.querySelector('.filter button.active').dataset.kind;
+    var cat = Array.from(document.querySelectorAll('.cat.active')).map(function (c) { return c.dataset.cat; });
+    var topics = checked('topics'), techniques = checked('techniques');
+    var shown = items.filter(function (li) {
+      var tags = li.dataset.tags.split(' ');
+      var ok = (kind === 'all' || li.dataset.kind === kind) && matches(cat, [li.dataset.cat]) && matches(topics, tags) && matches(techniques, tags);
+      li.hidden = !ok;
+      return ok;
     });
-    btn.parentElement.querySelectorAll('button').forEach(function (b) { b.classList.remove('active'); });
-    btn.classList.add('active');
-  });
-});
-
-(function(){
-  var list=document.getElementById('projects'); if(!list) return;
-  var cats=document.querySelectorAll('.cat'), boxes=document.querySelectorAll('.chk input'), items=list.querySelectorAll('.proj');
-  function sel(id){return Array.from(document.querySelectorAll('#'+id+' input:checked')).map(function(b){return b.value;});}
-  function apply(){
-    var cat=Array.from(cats).filter(function(c){return c.classList.contains('active');}).map(function(c){return c.dataset.cat;});
-    var t=sel('topics'), k=sel('techniques'), n=0;
-    items.forEach(function(li){
-      var tags=li.dataset.tags.split(' ');
-      var ok=(!cat.length||cat.indexOf(li.dataset.cat)>=0)&&(!t.length||t.some(function(x){return tags.indexOf(x)>=0;}))&&(!k.length||k.some(function(x){return tags.indexOf(x)>=0;}));
-      li.hidden=!ok; if(ok) n++;
+    shown.forEach(function (li, i) { li.value = shown.length - i; });
+    list.querySelectorAll('.pub-year').forEach(function (h) {
+      h.hidden = !Array.from(h.nextElementSibling.children).some(function (li) { return !li.hidden; });
     });
-    boxes.forEach(function(b){b.parentElement.classList.toggle('active',b.checked);});
-    document.getElementById('proj-count').textContent=n+' of '+items.length+' projects shown';
+    boxes.forEach(function (b) { b.parentElement.classList.toggle('active', b.checked); });
+    document.getElementById('pub-count').textContent = shown.length + ' of ' + items.length + ' papers shown';
   }
-  cats.forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('active');apply();});});
-  boxes.forEach(function(b){b.addEventListener('change',apply);});
-  document.getElementById('clear-filters').addEventListener('click',function(){cats.forEach(function(c){c.classList.remove('active');});boxes.forEach(function(b){b.checked=false;});apply();});
+  function pickKind(btn) { kinds.forEach(function (b) { b.classList.toggle('active', b === btn); }); }
+  kinds.forEach(function (btn) { btn.addEventListener('click', function () { pickKind(btn); apply(); }); });
+  cats.forEach(function (c) { c.addEventListener('click', function () { c.classList.toggle('active'); apply(); }); });
+  boxes.forEach(function (b) { b.addEventListener('change', apply); });
+  document.getElementById('clear-filters').addEventListener('click', function () {
+    cats.forEach(function (c) { c.classList.remove('active'); });
+    boxes.forEach(function (b) { b.checked = false; });
+    pickKind(kinds[0]); apply();
+  });
   apply();
 })();
 
