@@ -91,16 +91,16 @@ ol.pubs li:hover,main.cv ol li:hover{transform:scale(1.02);background:#eef3ff;bo
 @media (max-width:760px){.about-bg,.about-bg .wide ul{grid-template-columns:1fr} .about-bg::before{display:none}}
 
 /* Research page: overview map, then a picture on the left and text on the right for each project */
-.rp{padding:1.6rem 0;border-bottom:0} .rp,.rproj{scroll-margin-top:70px}
-.rp h2{font-size:2.2rem;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.rp{padding:1.9rem 0 .6rem;border-bottom:0} .rp+.rp{border-top:1px solid #0b2e6b} .rp,.rproj{scroll-margin-top:70px}
+.rp h2{font-size:1.6rem;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
 .rp .lead{font-size:1.15rem}
-.rmap{display:block;width:100%;height:auto;margin-top:1.5rem}
+.rmap{display:block;width:100%;height:auto;margin:1.5rem 0 1.25rem}
 .rmap a text{fill:#000} .rmap a:hover text,.rmap a:focus-visible text{fill:#1f95ff} .rmap a:hover{text-decoration:none}
-.rproj{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:2.25rem;align-items:start;margin:1.25rem 0 2.75rem}
+.rproj{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:2.25rem;align-items:start;margin:1.25rem 0 2.25rem}
 .rproj figure,.figph{margin:0;background:#fff;border:1px solid var(--rule);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.07);padding:1rem}
 .rproj svg{display:block;width:100%;height:auto}
 .figph{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;border-style:dashed;border-color:#b3b3b3;box-shadow:none}
-.rproj h3{font-size:1.35rem;margin-bottom:.6rem} .rproj p{margin-bottom:.7rem}
+.rproj h3{font-size:1.2rem;margin-bottom:.6rem} .rproj p{margin-bottom:.7rem}
 .rproj summary{cursor:pointer;color:#0b2e6b;font-weight:700} .rproj summary:hover{color:#1f95ff}
 .rproj details ul{margin:.5rem 0 0} .rproj details li{line-height:1.45}
 .mv{animation:rmove linear infinite;opacity:0} .flow{animation:rflow 1s linear infinite} .view{animation:rview 9s ease-in-out infinite}
@@ -110,5 +110,5 @@ ol.pubs li:hover,main.cv ol li:hover{transform:scale(1.02);background:#eef3ff;bo
 @keyframes rview{0%,20%,100%{transform:none}33%,53%{transform:translate(66px,28px)}67%,87%{transform:translate(-66px,-28px)}}
 @keyframes rbit{0%{opacity:1}50%{opacity:0}} @keyframes rbitalt{0%{opacity:0}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.mv,.flow,.view,.bit{animation:none}}
-@media (max-width:760px){.rproj{grid-template-columns:1fr;gap:1rem} .rproj figure,.figph{max-width:420px;width:100%} .rp h2{font-size:1.7rem}}
+@media (max-width:760px){.rproj{grid-template-columns:1fr;gap:1rem} .rproj figure,.figph{max-width:420px;width:100%} .rp h2{font-size:1.4rem}}
 @media (max-width:640px){.rmap{display:none}}
