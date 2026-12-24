@@ -137,19 +137,3 @@ document.addEventListener('click', function (e) {
   var file = /\.(pdf|docx?|pptx?|xlsx?|zip|tex|bib)$/i.test(a.pathname);
   if (a.host !== location.host || file) { a.target = '_blank'; a.relList.add('noopener'); }
 }, true);
-
-/* Research page: click a project card to open its details below it; research.html#<project id> opens that project. Without scripts, all details show. */
-(function(){
-  var cards=Array.from(document.querySelectorAll('.pcard')); if(!cards.length) return;
-  function panel(c){return document.getElementById(c.getAttribute('aria-controls'));}
-  function open(card){cards.forEach(function(c){c.setAttribute('aria-expanded',c===card); panel(c).hidden=c!==card;});}
-  cards.forEach(function(c){c.addEventListener('click',function(){
-    var was=c.getAttribute('aria-expanded')==='true'; open(was?null:c);
-    if(!was) panel(c).scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  });});
-  function route(){
-    var card=cards.find(function(c){return c.getAttribute('aria-controls')===location.hash.slice(1);});
-    open(card||null); if(card) card.scrollIntoView({block:'center'});
-  }
-  addEventListener('hashchange',route); route();
-})();

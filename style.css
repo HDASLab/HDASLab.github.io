@@ -90,27 +90,25 @@ ol.pubs li:hover,main.cv ol li:hover{transform:scale(1.02);background:#eef3ff;bo
 .about-bg .when{white-space:nowrap}
 @media (max-width:760px){.about-bg,.about-bg .wide ul{grid-template-columns:1fr} .about-bg::before{display:none}}
 
-/* Research page: project cards */
-.pgrid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-flow:row dense;gap:1rem}
-.pcard{grid-column:span 4;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--rule);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.07);padding:1rem 1.1rem;color:#000;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
-.pcard:nth-of-type(n+4){grid-column:span 3}
-.pcard:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.12)}
-.pcard:focus-visible{outline:3px solid #1f95ff;outline-offset:2px}
-.pcard[aria-expanded=true]{border-color:#0b2e6b;box-shadow:0 0 0 1px #0b2e6b}
-.pstatus{font-size:.85rem;color:#0b2e6b;background:#e6efff;border-radius:4px;padding:.05rem .5rem;margin-bottom:.55rem}
-.ptitle{font-size:1.15rem;font-weight:700;line-height:1.25;margin-bottom:.4rem}
-.pprob{font-size:1rem;line-height:1.45;margin-bottom:.7rem}
-.pmore{margin-top:auto;color:#0b2e6b;font-size:1rem;font-weight:700}
-.pmore::before{content:"See project"} .pcard[aria-expanded=true] .pmore::before{content:"Close"}
-.pcard:hover .pmore{color:#1f95ff}
-.ppanel{grid-column:1/-1;background:#fff;border:1px solid #0b2e6b;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.07);padding:1.3rem 1.5rem;scroll-margin:130px 0 20px}
-.ppanel[hidden]{display:none}
-.ppanel h3{font-size:1.35rem;margin-bottom:.8rem}
-.ppanel h4{font-size:1.05rem;margin:0 0 .15rem}
-.ppanel p{margin:0 0 .9rem}
-.pcols{display:grid;grid-template-columns:1fr 320px;gap:1.75rem} .pcols.nofig{grid-template-columns:1fr}
-.ppanel figure{margin:0} .ppanel svg{display:block;width:100%;height:auto}
-.ppapers{margin:0} .ppapers li{line-height:1.45}
-@media (max-width:900px){.pcard,.pcard:nth-of-type(n+4){grid-column:span 6} .pcard:last-of-type{grid-column:1/-1}}
-@media (max-width:700px){.pcols{grid-template-columns:1fr;gap:.5rem} .ppanel figure{max-width:320px;margin-bottom:.9rem}}
-@media (max-width:560px){.pcard,.pcard:nth-of-type(n+4){grid-column:1/-1}}
+/* Research page: overview map, then a picture on the left and text on the right for each project */
+.rp{padding:1.6rem 0;border-bottom:0} .rp,.rproj{scroll-margin-top:70px}
+.rp h2{font-size:2.2rem;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.rp .lead{font-size:1.15rem}
+.rmap{display:block;width:100%;height:auto;margin-top:1.5rem}
+.rmap a text{fill:#000} .rmap a:hover text,.rmap a:focus-visible text{fill:#1f95ff} .rmap a:hover{text-decoration:none}
+.rproj{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:2.25rem;align-items:start;margin:1.25rem 0 2.75rem}
+.rproj figure,.figph{margin:0;background:#fff;border:1px solid var(--rule);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.07);padding:1rem}
+.rproj svg{display:block;width:100%;height:auto}
+.figph{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;border-style:dashed;border-color:#b3b3b3;box-shadow:none}
+.rproj h3{font-size:1.35rem;margin-bottom:.6rem} .rproj p{margin-bottom:.7rem}
+.rproj summary{cursor:pointer;color:#0b2e6b;font-weight:700} .rproj summary:hover{color:#1f95ff}
+.rproj details ul{margin:.5rem 0 0} .rproj details li{line-height:1.45}
+.mv{animation:rmove linear infinite;opacity:0} .flow{animation:rflow 1s linear infinite} .view{animation:rview 9s ease-in-out infinite}
+.bit{animation:rbit 3.6s step-end infinite} .bit.alt{animation-name:rbitalt;opacity:0}
+@keyframes rmove{0%{transform:none;opacity:0}10%,85%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes rflow{to{stroke-dashoffset:-10}}
+@keyframes rview{0%,20%,100%{transform:none}33%,53%{transform:translate(66px,28px)}67%,87%{transform:translate(-66px,-28px)}}
+@keyframes rbit{0%{opacity:1}50%{opacity:0}} @keyframes rbitalt{0%{opacity:0}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mv,.flow,.view,.bit{animation:none}}
+@media (max-width:760px){.rproj{grid-template-columns:1fr;gap:1rem} .rproj figure,.figph{max-width:420px;width:100%} .rp h2{font-size:1.7rem}}
+@media (max-width:640px){.rmap{display:none}}
