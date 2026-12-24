@@ -52,7 +52,7 @@ footer{background:var(--bg-soft);border-top:1px solid var(--rule)}
 @media (max-width:640px){h1{font-size:2rem} .hero img{width:160px;height:160px} .dated li{grid-template-columns:1fr;gap:.1rem}}
 nav a.active{color:var(--accent);font-weight:600}
 main>section:first-child{padding-top:0}
-.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.25rem}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:1.25rem}
 .person{background:var(--bg-soft);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem}
 .person img{width:130px;height:130px;object-fit:cover;border-radius:50%;display:block;margin-bottom:.6rem}
 .person h3{margin-bottom:.15rem} .person .sub{color:var(--muted);font-size:.9rem;margin-bottom:.4rem} .person p{font-size:.93rem;margin:0}
