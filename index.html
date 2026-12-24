@@ -54,15 +54,15 @@
     <script>
       /* Aerial campus footage by Skyhawk UAS (youtube.com/watch?v=o9m-Z9gLKaw). Page-wide, muted, looping, no controls. Visitors who ask for reduced motion click to start it. */
       (function(){
-        var id='o9m-Z9gLKaw', end=114, f=document.getElementById('campus-video'), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var id='o9m-Z9gLKaw', start=16, end=22.5, f=document.getElementById('campus-video'), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
         if(!still){f.className='auto'; f.tabIndex=-1;}
-        f.src='https://www.youtube-nocookie.com/embed/'+id+'?mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0&controls=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(still?'':'&autoplay=1');
-        /* Keep YouTube subtitles off, and jump back at 'end' seconds, before the closing text and YouTube's title screen. */
+        f.src='https://www.youtube-nocookie.com/embed/'+id+'?mute=1&loop=1&playlist='+id+'&start='+start+'&playsinline=1&rel=0&controls=0&disablekb=1&fs=0&iv_load_policy=3&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(still?'':'&autoplay=1');
+        /* Keep YouTube subtitles off, and loop only 'start' to 'end' seconds: the gardens, then the library. */
         window.onYouTubeIframeAPIReady=function(){
           function off(e){try{e.target.setOption('captions','track',{}); e.target.unloadModule('captions');}catch(x){}}
           new YT.Player(f,{events:{onReady:function(e){
             off(e);
-            setInterval(function(){var p=e.target; if(p.getPlayerState()===1&&p.getCurrentTime()>=end) p.seekTo(0,true);},250);
+            setInterval(function(){var p=e.target; if(p.getPlayerState()===1&&p.getCurrentTime()>=end) p.seekTo(start,true);},100);
           },onApiChange:off,onStateChange:function(e){if(e.data===1) off(e);}}});
         };
         var t=document.createElement('script'); t.src='https://www.youtube.com/iframe_api'; document.head.appendChild(t);
@@ -72,25 +72,32 @@
 
   <section id="about">
     <h2>About</h2>
-    <p>Hritom Das is an Assistant Professor in the School of Electrical and Computer Engineering at Oklahoma State University, where he joined in Fall 2024 and leads the Dynamically Adaptive Systems (DAS) Lab. His group designs computing hardware that adapts at run time: neuromorphic processors with on-chip plasticity, memory that trades accuracy for energy on purpose, and circuits that build privacy into the storage path itself. The work spans emerging memory technologies (RRAM, PCM, memristor crossbar arrays), low-power SRAM and eDRAM, and full-custom chip design in Cadence Virtuoso.</p>
-    <p>Before OSU he was a postdoctoral research associate in the Department of Electrical Engineering and Computer Science at the University of Tennessee, Knoxville, affiliated with TENNLab, where he worked with Garrett Rose, Catherine Schuman, and James Plank on memristive neuromorphic processors. Earlier he was a postdoc and adjunct faculty member with Na Gong at the University of South Alabama. He received the Ph.D. in electrical and computer engineering from North Dakota State University in 2020, the M.Sc. in electronic engineering from Kyungpook National University in 2015, where he taped out gain-cell eDRAM test chips in 130 nm and 110 nm logic CMOS, and the B.Sc. in electrical and electronic engineering from American International University-Bangladesh in 2012.</p>
-    <p>He is an IEEE Senior Member and an Associate Editor of the IEEE Open Journal of Circuits and Systems.</p>
-  </section>
-
-  <section id="recent">
-    <h2>Recent Work</h2>
-    <div class="theme"><strong>Memory for energy-efficient neural network training</strong>
-      <div class="links"><a href="https://ieeexplore.ieee.org/document/11720224/">Scaled SRAM for NN training (TCAS-AI 2026)</a></div></div>
-    <div class="theme"><strong>Neuromorphic processors with on-chip plasticity</strong>
-      <div class="links"><a href="https://dl.acm.org/doi/10.1145/3787109.3816390">Homeostatic CMOS neuron (GLSVLSI 2026)</a> <a href="https://ieeexplore.ieee.org/document/11544706/">FEAGI framework (DCAS 2026)</a> <a href="https://dl.acm.org/doi/10.1145/3822454.3822483">HfO2 synapse noise resilience (ICONS 2026)</a> <a href="https://www.nature.com/articles/s44335-024-00017-x">Stochastic memristive synapses (npj Unconv. Comput. 2025)</a></div></div>
-    <div class="theme"><strong>Memory architectures for 360-degree video at the edge</strong>
-      <div class="links"><a href="https://ieeexplore.ieee.org/document/11680641/">Pre-encoder / post-decoder memory (MWSCAS 2026)</a> <a href="https://dl.acm.org/doi/10.1145/3787109.3815296">Adaptive post-decoder memory (GLSVLSI 2026)</a> <a href="https://ieeexplore.ieee.org/document/11545151/">ROI-based 360° processing (DCAS 2026)</a> <a href="https://ieeexplore.ieee.org/document/11698697/">SPORT (JETCAS 2026)</a></div></div>
-    <div class="theme"><strong>Privacy by design in memory</strong>
-      <div class="links"><a href="https://ieeexplore.ieee.org/document/10999051/">Failure-tunable memory for differential privacy (TCAS-II 2025)</a> <a href="https://ieeexplore.ieee.org/document/11125735/">Privacy by design via novel memory (COINS 2025)</a> <a href="https://ieeexplore.ieee.org/document/10483104/">Differential privacy by low-power SRAM (TDSC 2024)</a></div></div>
-    <div class="theme"><strong>In-memory and in-sensor computing with memristors</strong>
-      <div class="links"><a href="https://ieeexplore.ieee.org/document/11544440/">Refractory period optimization for in-memory SNN (DCAS 2026)</a> <a href="https://ieeexplore.ieee.org/document/11244319/">On-chip row pruning (MWSCAS 2025)</a> <a href="https://ieeexplore.ieee.org/document/11014325/">In-memory template matching (ISQED 2025)</a></div></div>
-    <div class="theme"><strong>Edge sensing applications</strong>
-      <div class="links"><a href="https://ieeexplore.ieee.org/document/11545108/">Canopy temperature sensing for irrigation (DCAS 2026)</a> <a href="https://ieeexplore.ieee.org/document/11345898/">Vibe2Spike batteryless tags (ICONS 2025)</a></div></div>
+    <p>Hritom Das is an Assistant Professor at Oklahoma State University, where he leads the Dynamically Adaptive Systems (DAS) Lab. His group designs computing hardware that adapts at run time, including neuromorphic processors, low-power memory, and circuits that protect data privacy. He is an IEEE Senior Member.</p>
+    <div class="about-bg">
+      <div>
+        <h3>Academic Degrees</h3>
+        <ul>
+          <li><span class="when">2020</span><div><strong>Ph.D., Electrical and Computer Engineering</strong><br>North Dakota State University</div></li>
+          <li><span class="when">2015</span><div><strong>M.Sc., Electronic Engineering</strong><br>Kyungpook National University</div></li>
+          <li><span class="when">2013</span><div><strong>B.Sc., Electrical and Electronic Engineering</strong><br>American International University-Bangladesh</div></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Appointments</h3>
+        <ul>
+          <li><span class="when">2024 – Present</span><div><strong>Assistant Professor</strong><br>Oklahoma State University</div></li>
+          <li><span class="when">2022 – 2024</span><div><strong>Postdoctoral Research Associate</strong><br>University of Tennessee, Knoxville</div></li>
+          <li><span class="when">2021</span><div><strong>Postdoctoral Research Associate and Adjunct Faculty</strong><br>University of South Alabama</div></li>
+        </ul>
+      </div>
+      <div class="wide">
+        <h3>Professional Service</h3>
+        <ul>
+          <li><span class="when">2026 – Present</span><div><strong>Associate Editor</strong><br>IEEE Open Journal of Circuits and Systems</div></li>
+          <li><span class="when">2027</span><div><strong>Workshops and Tutorials Co-Chair</strong><br>International Symposium on Quality Electronic Design (ISQED)</div></li>
+        </ul>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -99,6 +106,6 @@
     <div>© <span id="year">2026</span> DAS Lab</div>
   </div>
 </footer>
-<script src="site.js?v=8"></script>
+<script src="site.js?v=17"></script>
 </body>
 </html>
