@@ -111,10 +111,10 @@ ol.pubs li:hover,main.cv ol li:hover{transform:scale(1.02);background:#eef3ff;bo
 .rp:last-of-type{border-bottom:1px solid #b3b3b3;padding-bottom:0}
 @media print{main>section:last-of-type{border-bottom:0}}
 
-/* Home page: banner, highlights, research panel and news */
+/* Home page: banner, research panel and news */
 .home>h1,.home>h2{font-size:2.1rem;color:#0b2e6b;margin-bottom:.7rem}
-#mission p,#highlights p{font-size:1.1rem} #highlights p{margin-bottom:1.1rem} #highlights a{text-decoration:underline;text-underline-offset:.12em}
-#work{background:#eef4ff;border:0;border-radius:16px;margin:2.25rem 0 0;padding:2rem 2.25rem}
+#mission p{font-size:1.1rem} #home-news{border-top:1px solid #b3b3b3}
+#work{background:#eef4ff;border:0;border-radius:16px;margin:2.25rem 0;padding:2rem 2.25rem}
 .work-row{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;margin:1.25rem 0}
 .work-row p{margin:0;font-size:1.1rem}
 .work-row figure{margin:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.12)}
