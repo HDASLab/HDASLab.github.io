@@ -131,3 +131,10 @@ ol.pubs li:hover,main.cv ol li:hover{transform:scale(1.02);background:#eef3ff;bo
   body>*{flex-shrink:0}
   body>main{flex-grow:1;width:100%}
 }
+
+/* Awards page: award photo under the list, caption beside it on wide screens */
+#awards-list li:last-child{border-bottom:0}
+.award-photo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:center;margin:1rem 0 0;background:#fff;border:1px solid var(--rule);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.07);overflow:hidden}
+.award-photo img{display:block;width:100%;height:auto}
+.award-photo figcaption{padding:1rem 1.25rem}
+@media (max-width:760px){.award-photo{grid-template-columns:1fr}}
