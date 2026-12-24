@@ -124,3 +124,10 @@ ol.pubs li:hover,main.cv ol li:hover{transform:scale(1.02);background:#eef3ff;bo
 .home-news time{float:left;width:6rem} .home-news li>span{display:block;margin-left:6rem}
 .home-news li>span:first-child{margin-left:0}
 @media (max-width:760px){.home>h1,.home>h2{font-size:1.7rem} #work{padding:1.5rem 1.1rem} .work-row{grid-template-columns:1fr;gap:1rem;margin:1.25rem 0 2rem}}
+/* Footer sits at the bottom of the window on short pages and follows the content on long ones. The always-present scrollbar keeps it from shifting sideways between pages. */
+@media screen{
+  html{overflow-y:scroll}
+  body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+  body>*{flex-shrink:0}
+  body>main{flex-grow:1;width:100%}
+}
