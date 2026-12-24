@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home | Hritom Das</title>
 <meta name="description" content="Hritom Das, Assistant Professor of Electrical and Computer Engineering at Oklahoma State University. Neuromorphic computing, emerging memory, low-power circuits, hardware privacy and security.">
-<link rel="stylesheet" href="style.css?v=79">
+<link rel="stylesheet" href="style.css?v=80">
 </head>
 <body>
 
@@ -83,8 +83,7 @@
     <ul class="home-news" id="news-list"><li><span>See all updates on the <a href="news.html">News page</a>.</span></li></ul>
     <button class="more" id="load-more" type="button" hidden>Load more</button>
     <script>
-      /* Copies the News page, newest first, so news is only edited there. Entries with a dollar amount stay on the News page.
-         A paper's link comes from data-paper on its entry in news.html. */
+      /* Copies the News page, newest first, so news is only edited there. Entries with a dollar amount stay on the News page. */
       fetch('news.html').then(function(r){if(!r.ok) throw 0; return r.text();}).then(function(t){
         var when=function(x){return x.querySelector('time').getAttribute('datetime');}, list=document.getElementById('news-list');
         var items=Array.from(new DOMParser().parseFromString(t,'text/html').querySelectorAll('#news-list li'))
@@ -92,8 +91,7 @@
         if(!items.length) return;
         list.textContent='';
         items.forEach(function(x,i){
-          var li=document.importNode(x,true), u=li.dataset.paper; li.hidden=i>=8;
-          if(u){var a=document.createElement('a'); a.href=u; a.className='paper'; a.textContent='Paper'; li.querySelector('span').append(' ',a);}
+          var li=document.importNode(x,true); li.hidden=i>=8;
           list.appendChild(li);
         });
         document.getElementById('load-more').hidden=items.length<=8;
