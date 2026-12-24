@@ -47,7 +47,7 @@ var LOGO2='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABpAAAABeCAMAAAATz6cNAAA
     run.textContent=NOTES[page]; start(); return;
   }
   if(page==='publications'){
-    label('Papers:');
+    label('Recent papers:');
     Array.from(document.querySelectorAll('#publist li')).slice(0,2).forEach(function(x){
       var t=x.querySelector('a'), y=x.parentElement.previousElementSibling.textContent;
       add(t.textContent+', '+x.querySelector('.venue').textContent.replace(/, pp\..*$/,'')+', '+y,t.href);
@@ -68,7 +68,7 @@ var LOGO2='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABpAAAABeCAMAAAATz6cNAAA
     start(); return;
   }
   if(page==='news'){label('Latest news:'); dated(newest(document,'news-list',3)); start(); return;}
-  if(page==='awards'){label('Awards:'); dated(newest(document,'awards-list',2)); start(); return;}
+  if(page==='awards'){label('Recent awards:'); dated(newest(document,'awards-list',2)); start(); return;}
   add('Research collaborations are always welcome.','collaborators.html');
   fetch('news.html').then(function(r){if(!r.ok) throw 0; return r.text();}).then(function(t){
     dated(newest(new DOMParser().parseFromString(t,'text/html'),'news-list',3),'news.html');
