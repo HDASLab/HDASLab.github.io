@@ -18,7 +18,7 @@ var LOGO2='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABpAAAABeCAMAAAATz6cNAAA
   var NOTES={
     index:'Welcome to DAS Lab. We are designing cutting-edge circuits and systems for next-generation intelligence.',
     research:'Our research covers neuromorphic computing, in-memory computing with memristors, and low-power memory for video, AR/VR and AI. We also design hardware that protects privacy and security.',
-    gallery:'See our work in pictures and video: chip layouts designed in our lab, demonstrations of our research, and awards. New layouts are coming soon.',
+    gallery:'See our work in pictures and video: chip layouts designed in our lab and demonstrations of our research. New layouts are coming soon.',
     team:'Our lab is currently at full capacity, and no funded positions are open at this time. We kindly request that you refrain from emailing us regarding funded positions. Thank you for your interest in the DAS Lab.',
     collaborators:'We work with researchers across universities and industry. New collaborations are always welcome.',
     contact:"Interested in working together on research? We'd love to hear from you."
