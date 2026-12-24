@@ -40,7 +40,7 @@ section{padding:2.25rem 0;border-bottom:1px solid var(--rule)} section:last-of-t
 .sort button,.filter button{background:none;border:1px solid var(--rule);border-radius:4px;padding:.2rem .6rem;font-size:.85rem;cursor:pointer;color:var(--text);margin-right:.3rem}
 .sort button.active,.filter button.active{border-color:var(--accent);color:var(--accent)}
 .filter{font-size:.85rem;color:var(--muted);margin-bottom:.75rem}
-.pub-year{margin-top:1.4rem;color:var(--accent);font-size:1.05rem;border-bottom:1px solid var(--rule);padding-bottom:.2rem}
+.pub-year{margin-top:1.4rem;color:var(--accent);font-size:1.05rem;border-bottom:1px solid #b3b3b3;padding-bottom:.2rem}
 ol.pubs{padding-left:1.4em} ol.pubs li{margin-bottom:.8em} ol.pubs li[hidden]{display:none}
 .authors{font-size:.93rem} .venue{font-size:.9rem;color:#000} .pub-year{color:#00008b}
 .tag{font-size:.72rem;color:var(--muted);border:1px solid var(--rule);border-radius:3px;padding:0 .35em;vertical-align:middle} .authors,.venue,.tag{font-size:16px}
@@ -91,7 +91,7 @@ ol.pubs li:hover,main.cv ol li:hover{transform:scale(1.02);background:#eef3ff;bo
 @media (max-width:760px){.about-bg,.about-bg .wide ul{grid-template-columns:1fr} .about-bg::before{display:none}}
 
 /* Research page: overview map, then a picture on the left and text on the right for each project */
-.rp{padding:1.9rem 0 .6rem;border-bottom:0} .rp+.rp{border-top:1px solid #0b2e6b} .rp,.rproj{scroll-margin-top:70px}
+.rp{padding:1.9rem 0 .6rem;border-bottom:0} .rp+.rp{border-top:1px solid #b3b3b3} .rp,.rproj{scroll-margin-top:70px}
 .rp h2{font-size:1.6rem;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
 .rp .lead{font-size:1.15rem}
 .rmap{display:block;width:100%;height:auto;margin:1.5rem 0 1.25rem}
@@ -112,3 +112,6 @@ ol.pubs li:hover,main.cv ol li:hover{transform:scale(1.02);background:#eef3ff;bo
 @media (prefers-reduced-motion:reduce){.mv,.flow,.view,.bit{animation:none}}
 @media (max-width:760px){.rproj{grid-template-columns:1fr;gap:1rem} .rproj figure,.figph{max-width:420px;width:100%} .rp h2{font-size:1.4rem}}
 @media (max-width:640px){.rmap{display:none}}
+
+/* Team page: the same gray line between groups as between sections on other pages */
+#people .people+h3{border-top:1px solid #b3b3b3;padding-top:1.5rem}
