@@ -84,8 +84,8 @@ ol.pubs li:hover,main.cv ol li:hover{transform:scale(1.02);background:#eef3ff;bo
 .rp{padding:1.9rem 0 .6rem;border-bottom:0} .rp+.rp{border-top:1px solid #b3b3b3} .rp,.rproj{scroll-margin-top:70px}
 .rp h2{font-size:1.6rem;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
 .rp .lead{font-size:1.15rem}
-.rmap{display:block;width:100%;height:auto;margin:1.5rem 0 1.25rem}
-.rmap a text{fill:#000} .rmap a:hover text,.rmap a:focus-visible text{fill:#1f95ff} .rmap a:hover{text-decoration:none}
+.rmap-card{margin:1.5rem 0 1.25rem;background:#fff;border:1px solid var(--rule);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.07);padding:1.5rem 1.25rem} .rmap{display:block;width:100%;height:auto} .rmap.tall{display:none}
+.rmap a text{fill:#000} .rmap a:hover text,.rmap a:focus-visible text{fill:#1f95ff} .rmap a:hover{text-decoration:none} .rmap .pill{transition:stroke .2s} .rmap a:hover .pill,.rmap a:focus-visible .pill{stroke:#1f95ff} .rmap .pill{transition:stroke .2s} .rmap a:hover .pill,.rmap a:focus-visible .pill{stroke:#1f95ff}
 .rproj{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:2.25rem;align-items:start;margin:1.25rem 0 2.25rem}
 .rproj figure,.figph{margin:0;background:#fff;border:1px solid var(--rule);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.07);padding:1rem}
 .rproj svg{display:block;width:100%;height:auto}
@@ -101,7 +101,7 @@ ol.pubs li:hover,main.cv ol li:hover{transform:scale(1.02);background:#eef3ff;bo
 @keyframes rbit{0%{opacity:1}50%{opacity:0}} @keyframes rbitalt{0%{opacity:0}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.mv,.flow,.view,.bit{animation:none}}
 @media (max-width:760px){.rproj{grid-template-columns:1fr;gap:1rem} .rproj figure,.figph{max-width:420px;width:100%} .rp h2{font-size:1.4rem}}
-@media (max-width:640px){.rmap{display:none}}
+@media (max-width:640px){.rmap-card{padding:1rem .75rem} .rmap.wide{display:none} .rmap.tall{display:block;max-width:420px;margin:0 auto}}
 
 /* Team and Awards pages: the same gray line between groups as between sections on other pages */
 #people .people+h3,#awards ul+h3{border-top:1px solid #b3b3b3;padding-top:1.5rem}
