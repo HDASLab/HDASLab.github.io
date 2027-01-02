@@ -85,7 +85,18 @@ ol.pubs li:hover,main.cv ol li:hover{transform:scale(1.02);background:#eef3ff;bo
 .rp h2{font-size:1.6rem;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
 .rp .lead{font-size:1.15rem}
 .rmap-card{margin:1.5rem 0 1.25rem;background:#fff;border:1px solid var(--rule);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.07);padding:1.5rem 1.25rem} .rmap{display:block;width:100%;height:auto} .rmap.tall{display:none}
-.rmap a text{fill:#000} .rmap a:hover text,.rmap a:focus-visible text{fill:#1f95ff} .rmap a:hover{text-decoration:none} .rmap .pill{transition:stroke .2s} .rmap a:hover .pill,.rmap a:focus-visible .pill{stroke:#1f95ff} .rmap .pill{transition:stroke .2s} .rmap a:hover .pill,.rmap a:focus-visible .pill{stroke:#1f95ff}
+.rmap a text{fill:#000} .rmap a:hover{text-decoration:none} .rmap a:is(:hover,:focus-visible) .lab text{fill:#1f95ff} .rmap a{transition:opacity .2s} .rmap a:focus-visible{outline:none}
+.rmap .br,.rmap .in{fill:none;pointer-events:none} .rmap .br{stroke:#7f93b8;stroke-width:2;transition:stroke .2s,stroke-width .2s} .rmap .in{stroke:#1f95ff;stroke-width:4}
+.rmap .pill{transition:fill .2s,stroke .2s} .rmap a:is(:hover,:focus-visible) .pill{fill:var(--t);stroke:#1f95ff}
+.rmap .lab,.rmap .hub{transform-box:fill-box;transform-origin:left center;transition:transform .2s} .rmap .hub{transform-origin:center} .rmap .hub rect{transition:fill .2s} .rmap a:is(:hover,:focus-visible) .lab{transform:scale(1.06)}
+.rmap:has(a:is(:hover,:focus-visible),.core:hover) .hub{transform:scale(1.08)} .rmap:has(a:is(:hover,:focus-visible),.core:hover) .hub rect{fill:#1f95ff}
+.rmap:has(a:is(:hover,:focus-visible)) a:not(:hover,:focus-visible){opacity:.3}
+.rmap a:is(:hover,:focus-visible) .br,.rmap:has(.core:hover) .br{stroke:#1f95ff;stroke-width:3.5;stroke-dasharray:10 6;animation:rpulse .6s linear infinite} .rmap:has(a:is(:hover,:focus-visible),.core:hover) .in{stroke-dasharray:10 6;animation:rpulse .6s linear infinite} @keyframes rpulse{to{stroke-dashoffset:-16}}
+.rmap .cap{opacity:0;pointer-events:none;transition:opacity .2s} .rmap a:is(:hover,:focus-visible) .cap,.rmap .core:hover .cap{opacity:1} .rmap .hint{fill:#444;font-style:italic;transition:opacity .2s} .rmap:has(a:is(:hover,:focus-visible),.core:hover) .hint{opacity:0} @media (hover:none){.rmap .hint{display:none}}
+@media (prefers-reduced-motion:reduce){.rmap .br,.rmap .in{animation:none!important;stroke-dasharray:none!important} .rmap .lab,.rmap .hub{transform:none!important}}
+.rmap .dot{fill:#1f95ff;opacity:0;pointer-events:none} @supports (offset-path:path("M0 0H1")){.rmap .dot{animation:rdot 3.2s ease-in-out infinite backwards}} @keyframes rdot{0%{offset-distance:0%;opacity:0}8%,60%{opacity:1}70%,100%{offset-distance:100%;opacity:0}}
+.rmap .ring{fill:none;stroke:#1f95ff;stroke-width:2;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:rring 3.2s ease-out infinite} @keyframes rring{0%{transform:none;opacity:.6}50%,100%{transform:scale(1.25);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rmap .dot,.rmap .ring{animation:none;opacity:0}}
 .rproj{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:2.25rem;align-items:start;margin:1.25rem 0 2.25rem}
 .rproj figure,.figph{margin:0;background:#fff;border:1px solid var(--rule);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.07);padding:1rem}
 .rproj svg{display:block;width:100%;height:auto}
