@@ -43,6 +43,8 @@ var LOGO2='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABpAAAABeCAMAAAATz6cNAAA
   function dated(items,href){items.forEach(function(x){add(x.querySelector('time').textContent+': '+x.querySelector('span').textContent,href);});}
   var page=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'');
   if(NOTES[page]){
+    // New Year greeting on Home, through January 31, 2027 in Oklahoma.
+    if(page==='index'&&new Date()<new Date('2027-02-01T00:00:00-06:00')) NOTES.index='Happy New Year 2027! '+NOTES.index;
     if(page==='team') d.className='full';
     run.textContent=NOTES[page]; start(); return;
   }
