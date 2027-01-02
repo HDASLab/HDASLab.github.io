@@ -149,3 +149,4 @@ ol.pubs li:hover,main.cv ol li:hover{transform:scale(1.02);background:#eef3ff;bo
 .award-photo img{display:block;width:100%;height:auto}
 .award-photo figcaption{padding:1rem 1.25rem}
 @media (max-width:760px){.award-photo{grid-template-columns:1fr}}
+.social.icons{flex-wrap:nowrap;gap:.9rem;margin-top:.7rem} .social.icons a{display:block;line-height:0} .social.icons svg{width:24px;height:24px;fill:currentColor}
